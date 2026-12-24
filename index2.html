@@ -222,6 +222,55 @@ body.layout-editing main.grid>.card{outline:2px dashed #37b9ed;outline-offset:-3
 body.layout-editing .widget-drag,body.layout-editing .widget-resize{display:block}
 body.layout-editing main.grid>.card.drag-over{outline:3px solid #facc15}
 @media(max-width:800px){main.grid>.card{grid-column:span 24!important;width:100%}}
+</style><style id="dashboard2027Styles">
+/* Default matches the reference screenshot at desktop width. */
+main.grid>.card.stock{--widget-cols:6;--widget-height:365px}
+main.grid>.card.quotes-card{--widget-cols:3;--widget-height:365px}
+main.grid>.card.finance-card{--widget-cols:3;--widget-height:365px}
+main.grid>.card.weather-card{--widget-cols:6;--widget-height:365px}
+main.grid>.card.calendar-card{--widget-cols:6;--widget-height:365px}
+main.grid>.card.webcam-card{--widget-cols:8;--widget-height:405px}
+main.grid>.card.photo-card{--widget-cols:9;--widget-height:405px}
+main.grid>.card.interests-card{--widget-cols:7;--widget-height:405px}
+/* 20 rows fit within the narrower, shorter watchlist tile. */
+.watchlist{justify-content:center!important}
+.wl-row{flex:0 0 16px!important;min-height:16px!important;line-height:16px!important}
+.wl-sym,.wl-price{font-size:10px!important;line-height:16px!important}
+.wl-chg{font-size:8px!important;line-height:16px!important}
+.photo-slideshow{isolation:isolate}
+.photo-slideshow::before{content:"";position:absolute;inset:-22px;background-image:var(--photo-bg,none);background-position:center;background-size:cover;filter:blur(20px) brightness(.45);z-index:0}
+.photo-slide{object-fit:contain!important;object-position:center!important;z-index:1}.photo-shade{z-index:2}.photo-message{z-index:3}.photo-controls{z-index:4}
+.icloud-album-link{position:absolute;top:9px;right:9px;z-index:5;background:#07111fbb;color:#d9efff;border:1px solid #6b8499;border-radius:5px;padding:5px 7px;font-size:11px;text-decoration:none}
+.interests-card{display:flex;flex-direction:column;gap:9px;background:#0d1d2e!important}
+.interest-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.interest-tab{background:#172e43;border:1px solid #36536b;border-radius:5px;color:#bed4e5;font-size:12px;padding:8px 2px;cursor:pointer}
+.interest-tab.selected{background:#17628b;color:white;border-color:#61b6e3;font-weight:bold}
+.interest-body{overflow:auto;min-height:0;flex:1;padding:5px 8px;font-size:13px;line-height:1.4}
+.interest-body h3{font-size:15px;color:#8bdcff;margin:6px 0 10px}
+.interest-item{padding:10px 0;border-bottom:1px solid #274057}
+.interest-item strong{display:block;font-size:13px;margin-bottom:4px}
+.interest-item small{display:block;color:#9bacbd;font-size:11px}
+.interest-item a{color:#8bdcff}
+.interest-note{font-size:11px;color:#9bacbd;margin-top:14px}
+@media(max-width:1000px){main.grid>.card{grid-column:span 12!important}main.grid>.card.stock,main.grid>.card.calendar-card{grid-column:span 24!important}}
+@media(max-width:800px){main.grid>.card{grid-column:span 24!important}}
+</style><style id="weatherVerticalFitFix">
+/* Compact both weather blocks so Canmore's low temperatures stay visible. */
+.weather-card{display:grid!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:4px!important;padding:3px!important;overflow:hidden}
+.weather-city{min-height:0!important;overflow:hidden;padding:0 2px!important}
+.weather-city + .weather-city{border-top:1px solid #20364d;padding-top:3px!important}
+.weather-city h3{font-size:13px!important;line-height:16px!important;margin:0 0 3px!important}
+.weather-card .current{min-height:43px!important;padding:4px 7px!important;margin-bottom:3px!important;gap:5px!important}
+.weather-card .temp{font-size:25px!important}
+.weather-card .weatherIcon{font-size:23px!important}
+.weather-card .stats{gap:3px!important;margin-bottom:3px!important}
+.weather-card .stat{font-size:10px!important;padding:3px 4px!important;line-height:12px!important}
+.weather-card .stat strong{font-size:10px!important}
+.weather-card .forecast{gap:2px!important}
+.weather-card .day{padding:3px 1px!important;font-size:10px!important;line-height:12px!important}
+.weather-card .day .icon{font-size:14px!important;line-height:17px!important;margin:1px 0!important}
+.weather-card .day .hi{font-size:13px!important;line-height:16px!important}
+.weather-card .day .lo{font-size:12px!important;line-height:15px!important}
 </style></head>
 <body>
 <div class="wrap">
@@ -264,21 +313,24 @@ body.layout-editing main.grid>.card.drag-over{outline:3px solid #facc15}
 <div class="finance-live" id="finStatus" title="Click to set or change the Finnhub API key">Live: connecting…</div></div></section><section class="card weather-card">
 <div class="weather-city"><h3>Regina, Saskatchewan</h3><div class="weather-loading" id="reginaLoading">Loading weather…</div><div id="reginaWeather" style="display:none"></div><div class="error" id="reginaError"></div></div>
 <div class="weather-city"><h3>Canmore, Alberta</h3><div class="weather-loading" id="canmoreLoading">Loading weather…</div><div id="canmoreWeather" style="display:none"></div><div class="error" id="canmoreError"></div></div>
-</section><section class="card webcam-card"><div class="webcam-tile"><div class="video"><iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" data-src="https://www.youtube.com/embed/RdRmXqnBZ-c?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" id="halingWebcamFrame" name="halingWebcamFrame" referrerpolicy="strict-origin-when-cross-origin" src="about:blank" title="Ha Ling Peak live webcam"></iframe></div></div></section><section class="card calendar-card">
+</section><section class="card calendar-card">
 <iframe class="calendar-frame" data-src="https://calendar.google.com/calendar/embed?src=munro306%40gmail.com&amp;src=rv2p0s9k59nvjup00q2547dq7m366oh2%40import.calendar.google.com&amp;src=c2e1fbb3ea22fd05c19e62cfb07b2d767a2c7fd039aea7cb8d3485bd4f713494%40group.calendar.google.com&amp;src=77e989c1kdkdvr3vo647o4kbor562sjs%40import.calendar.google.com&amp;src=01rb59pdu2n7o15fctsu4qon9htalmg4%40import.calendar.google.com&amp;src=ehs8067n96jguldfs26759pajfeafldo%40import.calendar.google.com&amp;src=kq8v9ib8o07nss1oqdmlu48nvbmhivl5%40import.calendar.google.com&amp;ctz=America%2FRegina&amp;mode=AGENDA" frameborder="0" id="familyCalendarFrame" name="familyCalendarFrame" scrolling="no" src="about:blank" title="Google family calendar"></iframe>
-</section><section class="card photo-card">
+</section><section class="card webcam-card"><div class="webcam-tile"><div class="video"><iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" data-src="https://www.youtube.com/embed/RdRmXqnBZ-c?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" id="halingWebcamFrame" name="halingWebcamFrame" referrerpolicy="strict-origin-when-cross-origin" src="about:blank" title="Ha Ling Peak live webcam"></iframe></div></div></section><section class="card photo-card">
 <div aria-label="Family photo slideshow" class="photo-slideshow" id="familySlideshow">
 <img alt="Family slideshow photo" class="photo-slide active" id="photoSlideA"/>
 <img alt="Family slideshow photo" class="photo-slide" id="photoSlideB"/>
 <div class="photo-shade"></div>
-<div class="photo-message" id="photoMessage">Looking for photos…</div>
-<div class="photo-controls">
+<div class="photo-message" id="photoMessage">Connecting to iCloud Photos…</div>
+<a class="icloud-album-link" href="https://photos.icloud.com/shared/album/0a1vlIfs9kcitu8aMNy-B6uTA" target="_blank" rel="noopener noreferrer" title="Open Dashboard Photos on iCloud">iCloud album ↗</a><div class="photo-controls">
 <button aria-label="Previous photo" id="photoPrev" title="Previous photo" type="button">❮</button>
 <span id="photoCount">0 / 0</span>
 <button aria-label="Next photo" id="photoNext" title="Next photo" type="button">❯</button>
 <button aria-label="Pause slideshow" id="photoPause" title="Pause slideshow" type="button">❚❚</button>
 </div>
 </div>
+</section><section class="card interests-card" aria-label="Investing family and recreation">
+<div class="interest-tabs"><button type="button" class="interest-tab selected" data-topic="invest" aria-pressed="true">Investing</button><button type="button" class="interest-tab" data-topic="family" aria-pressed="false">Family</button><button type="button" class="interest-tab" data-topic="recreation" aria-pressed="false">Recreation</button></div>
+<div class="interest-body" id="interestBody" aria-live="polite"></div>
 </section></main>
 <div class="bottom-bar"><div aria-label="Live information headlines" class="ticker-stack">
 <div class="ticker news"><div class="ticker-label">News</div><div class="ticker-window"><div class="ticker-track" id="newsTicker"><span>Loading live CBC News headlines…</span></div></div></div>
@@ -437,26 +489,29 @@ updateFinance();setInterval(updateFinance,FIN.refreshMs);
 </script><script>
 /* ===== Watchlist with intraday sparklines (Finnhub quotes) =====
    Add more symbols here, e.g. {sym:'TSM',name:'Taiwan Semiconductor'} */
-const WATCHLIST=[
-  {sym:'ALM',  label:'ALM',     name:'Almonty Industries'},
-  {sym:'MP',   label:'MP',      name:'MP Materials'},
-  {sym:'REMX', label:'REMX',    name:'Rare Earth/Strategic Metals ETF'},
-  {sym:'SPY',  label:'S&P 500', name:'SPDR S&P 500 ETF (SPY)'},
-  {sym:'QQQ',  label:'Nasdaq',  name:'Invesco QQQ, Nasdaq-100 (QQQ)'},
-  {sym:'USO',  label:'Crude',   name:'US Oil Fund (USO), WTI proxy'},
-  {sym:'GLD',  label:'Gold',    name:'SPDR Gold (GLD)'},
-  {sym:'AAPL', label:'AAPL',    name:'Apple'},
-  {sym:'GOOGL',label:'GOOGL',   name:'Alphabet (Google)'},
-  {sym:'MSFT', label:'MSFT',    name:'Microsoft'},
-  {sym:'NVDA', label:'NVDA',    name:'NVIDIA'},
-  {sym:'AMZN', label:'AMZN',    name:'Amazon'},
-  {sym:'META', label:'META',    name:'Meta Platforms'},
-  {sym:'TSLA', label:'TSLA',    name:'Tesla'},
-  {sym:'UUUU', label:'UUUU',    name:'Energy Fuels'},
-  {sym:'UAMY', label:'UAMY',    name:'United States Antimony'},
-  {sym:'URA',  label:'URA',     name:'Global X Uranium ETF'},
-  {sym:'EWC',  label:'Canada',  name:'iShares MSCI Canada ETF'}
-];
+  // Grouped: ALM & strategic materials, broad markets, technology, energy and Canada.
+  const WATCHLIST=[
+    {sym:'ALM',label:'ALM',name:'Almonty Industries'},
+    {sym:'MP',label:'MP',name:'MP Materials'},
+    {sym:'REMX',label:'REMX',name:'Rare Earth/Strategic Metals ETF'},
+    {sym:'UUUU',label:'UUUU',name:'Energy Fuels'},
+    {sym:'UAMY',label:'UAMY',name:'United States Antimony'},
+    {sym:'URA',label:'URA',name:'Global X Uranium ETF'},
+    {sym:'SPY',label:'S&P 500',name:'SPDR S&P 500 ETF'},
+    {sym:'QQQ',label:'Nasdaq',name:'Nasdaq-100 ETF'},
+    {sym:'AAPL',label:'AAPL',name:'Apple'},
+    {sym:'MSFT',label:'MSFT',name:'Microsoft'},
+    {sym:'GOOGL',label:'GOOGL',name:'Alphabet'},
+    {sym:'AMZN',label:'AMZN',name:'Amazon'},
+    {sym:'META',label:'META',name:'Meta Platforms'},
+    {sym:'NVDA',label:'NVDA',name:'NVIDIA'},
+    {sym:'TSM',label:'TSM',name:'Taiwan Semiconductor'},
+    {sym:'TSLA',label:'TSLA',name:'Tesla'},
+    {sym:'USO',label:'Crude',name:'US Oil Fund'},
+    {sym:'GLD',label:'Gold',name:'SPDR Gold ETF'},
+    {sym:'COPX',label:'Copper',name:'Global X Copper Miners ETF'},
+    {sym:'EWC',label:'Canada',name:'iShares MSCI Canada ETF'}
+  ];
 const HOLD_SHARES=153101;
 const wl=document.getElementById('watchlist');
 WATCHLIST.forEach(w=>{
@@ -628,81 +683,55 @@ updateWatchlist();setInterval(updateWatchlist,60000);
   applyStation();
 })();
 </script><script>
-/* ===== Family photo slideshow =====
-   Put JPG/JPEG/PNG/WebP files in a repository folder named: Photos
-   On standard GitHub Pages URLs, this script automatically reads that folder.
-   For a custom domain, fill in owner and repo below. */
-(function(){
-  const PHOTO_CONFIG={
-    folder:'Photos',
-    intervalMs:45000,
-    owner:'', // Optional for a custom domain, e.g. 'your-github-name'
-    repo:''   // Optional for a custom domain, e.g. 'your-repository-name'
-  };
-  const allowed=/\.(jpe?g|png|webp|gif)$/i;
-  const msg=document.getElementById('photoMessage'),count=document.getElementById('photoCount');
-  const a=document.getElementById('photoSlideA'),b=document.getElementById('photoSlideB');
-  let photos=[],order=[],position=0,front=a,timer=null,paused=false;
-
-  function githubRepo(){
-    if(PHOTO_CONFIG.owner&&PHOTO_CONFIG.repo)return {owner:PHOTO_CONFIG.owner,repo:PHOTO_CONFIG.repo};
-    const host=location.hostname.toLowerCase();
-    if(!host.endsWith('.github.io'))return null;
-    const owner=host.split('.')[0];
-    const first=location.pathname.split('/').filter(Boolean)[0];
-    return {owner,repo:first||owner+'.github.io'};
-  }
-  function shuffle(list){
-    const x=[...list];
-    for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}
-    return x;
-  }
-  async function discoverPhotos(){
-    const gh=githubRepo();
-    if(gh){
-      const api=`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${encodeURIComponent(PHOTO_CONFIG.folder)}`;
-      const r=await fetch(api,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
-      if(!r.ok)throw new Error(`GitHub folder lookup returned ${r.status}`);
-      const items=await r.json();
-      return items.filter(x=>x.type==='file'&&allowed.test(x.name)).map(x=>x.download_url);
+  /* iCloud Shared Album photo slideshow. Uses the companion Cloudflare Worker
+     to avoid Apple's browser CORS restriction. Never reads GitHub Photos. */
+  (function(){
+    const ALBUM_URL='https://photos.icloud.com/shared/album/0a1vlIfs9kcitu8aMNy-B6uTA';
+    // Paste the deployed Cloudflare Worker URL here once, e.g. https://dashboard-photos.example.workers.dev
+    const ICLOUD_WORKER_URL=localStorage.getItem('andrewIcloudWorkerUrl')||'';
+    const msg=document.getElementById('photoMessage'),count=document.getElementById('photoCount');
+    const a=document.getElementById('photoSlideA'),b=document.getElementById('photoSlideB');
+    const slideshow=document.getElementById('familySlideshow');
+    let photos=[],order=[],position=0,front=a,timer=null,paused=false,busy=false;
+    function shuffle(items){const x=[...items];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+    function notice(text){msg.style.display='flex';msg.textContent=text;count.textContent='0 / 0'}
+    function preload(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=resolve;im.onerror=reject;im.src=src})}
+    async function show(index){
+      if(!order.length||busy)return;busy=true;
+      position=(index+order.length)%order.length;
+      const src=photos[order[position]],back=front===a?b:a;
+      try{
+        await preload(src);back.src=src;
+        slideshow.style.setProperty('--photo-bg',`url("${src.replace(/"/g,'')}")`);
+        back.classList.add('active');front.classList.remove('active');front=back;
+        msg.style.display='none';count.textContent=`${position+1} / ${photos.length}`;
+      }catch(e){notice('Could not load this iCloud photo. Try the next photo.')}finally{busy=false}
     }
-    // Custom-domain fallback: photos/photos.json must contain ["photo1.jpg","photo2.jpg"]
-    const r=await fetch(`${PHOTO_CONFIG.folder}/photos.json`,{cache:'no-store'});
-    if(!r.ok)throw new Error('Add owner and repo in PHOTO_CONFIG, or create photos/photos.json');
-    const files=await r.json();
-    return files.filter(x=>allowed.test(x)).map(x=>`${PHOTO_CONFIG.folder}/${encodeURIComponent(x)}`);
-  }
-  function preload(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(src);i.onerror=reject;i.src=src})}
-  async function show(index,direction=1){
-    if(!photos.length)return;
-    position=(index+order.length)%order.length;
-    const src=photos[order[position]],back=front===a?b:a;
-    try{
-      await preload(src);
-      back.src=src;back.classList.add('active');front.classList.remove('active');front=back;
-      msg.style.display='none';count.textContent=`${position+1} / ${photos.length}`;
-    }catch(_){
-      order.splice(position,1);
-      if(order.length)show(direction>0?position:position-1,direction); else fail('No supported photos could be loaded.');
+    function next(){if(!order.length)return;if(position===order.length-1){order=shuffle(order);position=-1}show(position+1)}
+    function restart(){clearInterval(timer);if(!paused&&photos.length>1)timer=setInterval(next,30000)}
+    async function refresh(){
+      if(!ICLOUD_WORKER_URL){notice('iCloud connection needs setup. Click “Connect iCloud” below.');return}
+      try{
+        const url=ICLOUD_WORKER_URL.replace(/\/$/,'')+'/photos?ts='+Date.now();
+        const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+        const data=await r.json();const list=(data.photos||[]).map(x=>typeof x==='string'?x:x.url).filter(Boolean);
+        if(!list.length)throw Error('No photos returned');
+        const current=photos[order[position]];
+        photos=list;order=shuffle([...photos.keys()]);
+        if(current){const idx=order.findIndex(i=>photos[i]===current);position=idx>=0?idx:0}else position=0;
+        await show(position);restart();
+      }catch(e){notice('iCloud photos unavailable: '+e.message+' · Open album or check Worker setup.')}
     }
-  }
-  function next(){if(position===order.length-1){order=shuffle(order);position=-1}show(position+1,1)}
-  function previous(){show(position-1,-1)}
-  function restart(){clearInterval(timer);if(!paused&&photos.length>1)timer=setInterval(next,PHOTO_CONFIG.intervalMs)}
-  function fail(text){msg.style.display='flex';msg.innerHTML=text;count.textContent='0 / 0'}
-  document.getElementById('photoNext').addEventListener('click',()=>{next();restart()});
-  document.getElementById('photoPrev').addEventListener('click',()=>{previous();restart()});
-  document.getElementById('photoPause').addEventListener('click',function(){
-    paused=!paused;this.innerHTML=paused?'&#9654;':'&#10074;&#10074;';
-    this.title=paused?'Resume slideshow':'Pause slideshow';this.setAttribute('aria-label',this.title);restart();
-  });
-  discoverPhotos().then(list=>{
-    photos=list;
-    if(!photos.length){fail('No photos found.<br>Add JPG, JPEG, PNG or WebP files to the <strong>Photos</strong> folder.');return}
-    order=shuffle([...photos.keys()]);show(0);restart();
-  }).catch(e=>fail(`Photo folder not found.<br><small>${e.message}</small>`));
-})();
-</script><script>
+    document.getElementById('photoNext').addEventListener('click',()=>{next();restart()});
+    document.getElementById('photoPrev').addEventListener('click',()=>{show(position-1);restart()});
+    document.getElementById('photoPause').addEventListener('click',function(){paused=!paused;this.innerHTML=paused?'&#9654;':'&#10074;&#10074;';this.title=paused?'Resume slideshow':'Pause slideshow';restart()});
+    const connect=document.createElement('button');connect.type='button';connect.textContent='Connect iCloud';connect.title='Set the Cloudflare Worker URL for iCloud photos';
+    connect.style.cssText='position:absolute;left:9px;top:9px;z-index:6;background:#10283e;color:white;border:1px solid #6b8499;border-radius:5px;padding:5px 7px;font-size:11px;cursor:pointer';
+    slideshow.appendChild(connect);
+    connect.addEventListener('click',()=>{const value=prompt('Paste your deployed Cloudflare Worker URL (https://...workers.dev). Leave blank to disconnect.',localStorage.getItem('andrewIcloudWorkerUrl')||'');if(value===null)return;const u=value.trim();if(u&&!/^https:\/\/[^\s]+$/.test(u)){alert('Please enter an HTTPS Worker URL.');return}if(u)localStorage.setItem('andrewIcloudWorkerUrl',u);else localStorage.removeItem('andrewIcloudWorkerUrl');location.reload()});
+    refresh();setInterval(refresh,15*60*1000);
+  })();
+  </script><script>
 /* ===== Radio now playing (song / artist) ===== */
 (function(){
   const sel=document.getElementById('radioStation'),out=document.getElementById('radioNow'),audio=document.getElementById('fipAudio');
@@ -757,9 +786,9 @@ updateWatchlist();setInterval(updateWatchlist,60000);
 (function(){
   const grid=document.querySelector('main.grid'),cards=Array.from(grid.children).filter(e=>e.classList.contains('card'));
   const edit=document.getElementById('layoutEdit'),save=document.getElementById('layoutSave'),reset=document.getElementById('layoutReset'),status=document.getElementById('layoutStatus');
-  const key='andrew-dashboard-layout-v1';
+  const key='andrew-dashboard-layout-v2'; // New screenshot-based default; older saved layouts remain untouched
   cards.forEach((card,i)=>{
-    card.dataset.widgetId=['chart','watchlist','finances','weather','webcam','calendar','photos'][i]||'widget'+i;
+    card.dataset.widgetId=['chart','watchlist','finances','weather','calendar','webcam','photos','interests'][i]||'widget'+i;
     const drag=document.createElement('button');drag.type='button';drag.className='widget-drag';drag.textContent='Move';drag.title='Drag to rearrange';drag.draggable=true;
     const handle=document.createElement('button');handle.type='button';handle.className='widget-resize';handle.textContent='↘';handle.title='Drag to resize width and height';
     card.append(drag,handle);
@@ -784,6 +813,18 @@ updateWatchlist();setInterval(updateWatchlist,60000);
   edit.addEventListener('click',()=>{if(document.body.classList.contains('layout-editing')){try{apply(JSON.parse(localStorage.getItem(key))||defaults)}catch(e){apply(defaults)}editing(false)}else editing(true)});
   save.addEventListener('click',()=>{const data=Array.from(grid.children).filter(c=>c.dataset.widgetId).map(c=>({id:c.dataset.widgetId,cols:Number(getComputedStyle(c).getPropertyValue('--widget-cols'))||8,height:parseInt(getComputedStyle(c).getPropertyValue('--widget-height'))||390}));try{localStorage.setItem(key,JSON.stringify(data));editing(false);status.textContent='Saved on this browser'}catch(e){status.textContent='Browser blocked layout saving'}});
   reset.addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}apply(defaults);editing(false);status.textContent='Default layout restored'});
+})();
+</script><script id="interestsScript">
+(function(){
+ const tabs=[...document.querySelectorAll('.interest-tab')],body=document.getElementById('interestBody');
+ const sections={
+  invest:`<h3>Markets & Almonty</h3><div class="interest-item"><strong>ALM investor updates</strong><small>Company announcements and filings</small><a target="_blank" rel="noopener noreferrer" href="https://almonty.com/">Almonty website ↗</a></div><div class="interest-item"><strong>Commodity watch</strong><small>Tungsten, molybdenum and copper research</small><a target="_blank" rel="noopener noreferrer" href="https://www.fastmarkets.com/">Fastmarkets ↗</a></div><div class="interest-item"><strong>Investor discussions</strong><small>Browse recent ALM conversation</small><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/search/?q=Almonty">Reddit search ↗</a></div><p class="interest-note">Links only; no unverified live prices.</p>`,
+  family:`<h3>Family</h3><div class="interest-item"><strong>Dashboard Photos</strong><small>Add photos on your iPhone, then view your shared album.</small><a target="_blank" rel="noopener noreferrer" href="https://photos.icloud.com/shared/album/0a1vlIfs9kcitu8aMNy-B6uTA">Open iCloud album ↗</a></div><div class="interest-item"><strong>Family agenda</strong><small>Birthdays, lessons and appointments are in the calendar above.</small></div><div class="interest-item"><strong>Countdowns</strong><small>Future option: select birthdays, vacations and tournaments from your calendar.</small></div>`,
+  recreation:`<h3>Recreation</h3><div class="interest-item"><strong>Cougar Selects basketball</strong><small>Practice and tournament dates: see your family calendar.</small></div><div class="interest-item"><strong>Canmore & the Bow River</strong><small>River conditions for fly-fishing plans</small><a target="_blank" rel="noopener noreferrer" href="https://rivers.alberta.ca/">Alberta river data ↗</a></div><div class="interest-item"><strong>Mountain recreation</strong><small>Check ski conditions and forecasts</small><a target="_blank" rel="noopener noreferrer" href="https://www.skibanff.com/">SkiBig3 ↗</a></div>`
+ };
+ function select(topic){tabs.forEach(t=>{const on=t.dataset.topic===topic;t.classList.toggle('selected',on);t.setAttribute('aria-pressed',String(on))});body.innerHTML=sections[topic]||sections.invest}
+ tabs.forEach(t=>t.addEventListener('click',()=>select(t.dataset.topic)));
+ select('invest');
 })();
 </script></body>
 </html>
