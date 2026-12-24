@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Andrew's Live Dashboard</title>
+<link rel="icon" type="image/png" href="favicon.png"/>
+<style>
+:root{--bg:#07111f;--card:#101d2c;--line:#20364d;--muted:#9bacbd;--text:#f7fbff;--green:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#07111f,#0d2237);color:var(--text)}
+.wrap{width:100%;margin:0;padding:8px 8px 12px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.kicker{color:#8bdcff;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.clock{font-size:20px;font-weight:800}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.15fr 1.40fr .45fr;gap:12px}.card{background:rgba(16,29,44,.94);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 24px #0004;min-width:0}.card h2{margin:4px 0 10px;font-size:19px}
+.alm-live{height:82px;margin-bottom:8px;border-radius:10px;overflow:hidden}.alm-live iframe,.quote iframe,.video iframe{width:100%;height:100%;border:0}.quote{height:245px;background:#fff;border-radius:12px;overflow:hidden}.note{margin-top:7px;color:#7f93a8;font-size:11px}.stockLink{color:#8bdcff}
+.weather-card{display:grid;grid-template-rows:1fr 1fr;gap:10px;padding:10px}.weather-city{min-width:0;padding:0}.weather-city+ .weather-city{border-top:1px solid #20364d;padding-top:9px}.weather-city h3{margin:0 0 6px;font-size:15px}.current{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;background:linear-gradient(135deg,#0797d5,#2552a6);border-radius:10px;padding:7px 8px;margin-bottom:5px;min-height:54px}.temp{font-size:28px;font-weight:900;white-space:nowrap}.current-details{font-size:12px;line-height:1.15}.current-details .feels{font-size:10px;margin-top:3px;color:#d5efff}.weatherIcon{font-size:28px}.stats{display:flex;gap:4px;margin-bottom:5px}.stat{flex:1;background:#16283a;border-radius:7px;padding:5px;font-size:9px;min-width:0}.forecast{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.day{background:#16283a;border-radius:6px;text-align:center;padding:4px 1px;font-size:8px;min-width:0}.day .icon{font-size:14px;margin:2px 0}.day .hi{font-weight:800}.day .lo{color:#8da0b3}.weather-loading{color:var(--muted)}.error{color:#ffc2c2;font-size:11px}
+.calendar-card{display:flex;flex-direction:column;height:100%;min-height:100%}.calendar-frame{width:100%;height:auto;min-height:0;flex:1;border:0;border-radius:12px;background:#fff;display:block}
+.webcam-card{grid-column:1/-1}.finance-tile{height:360px;background:#f6d777;color:#111827;border-radius:12px;padding:10px;overflow:auto}.finance-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800}.finance-title small{font-size:9px;font-weight:600}.finance-row{display:grid;grid-template-columns:1fr;gap:1px;align-items:start;padding:3px 4px;font-size:11px}.finance-row strong{text-align:left;font-size:12px}.finance-row input{width:100px;border:0;border-bottom:1px dashed #89722b;background:transparent;text-align:right;font:inherit;color:#111827}.finance-row.dynamic{background:#ffeaa1;border-radius:6px}.finance-total{font-weight:900;border-top:1px solid #8d7730;margin-top:3px;padding-top:5px}.finance-split{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}.finance-stat{background:#e8c751;border-radius:7px;padding:7px;font-size:10px}.finance-stat strong{display:block;font-size:14px;margin-top:2px}.finance-property{margin-top:8px;border-top:2px solid #8d7730;padding-top:8px}.net-worth-row{font-size:15px}.finance-note{font-size:9px;margin-top:6px;color:#5d4a13}.bottom-grid{display:grid;grid-template-columns:.5fr 1fr 1.5fr;gap:12px}.finance-tile,.webcam-tile,.placeholder-tile{min-width:0}.cam-label{margin:0 0 7px;font-size:14px;color:#d9e7f3;font-weight:700}.video{width:100%;height:335px;background:#000;border-radius:12px;overflow:hidden}.placeholder-tile{height:360px;border:1px dashed #39536b;border-radius:12px;background:#0c1927;display:flex;align-items:center;justify-content:center;text-align:center;color:#7890a6}.placeholder-tile strong{color:#a9bbca;font-size:18px}.placeholder-tile span{font-size:12px}.ticker-stack{margin-top:12px;display:grid;gap:6px}.ticker{height:36px;display:flex;align-items:center;overflow:hidden;background:#0c1927;border:1px solid #20364d;border-radius:9px}.ticker-label{height:100%;display:flex;align-items:center;padding:0 12px;font-size:10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;z-index:2;flex:0 0 auto}.ticker.news .ticker-label{background:#2563eb}.ticker.sports .ticker-label{background:#dc2626}.ticker.business .ticker-label{background:#059669}.ticker-window{overflow:hidden;white-space:nowrap;flex:1;min-width:0}.ticker-track{display:inline-block;padding-left:100%;animation:ticker-scroll 48s linear infinite;font-size:13px;font-weight:600}.ticker-track span{margin-right:42px}.ticker-track a{color:#f7fbff;text-decoration:none}.ticker-track a:hover{text-decoration:underline}.ticker-label{cursor:pointer}.ticker:hover .ticker-track{animation-play-state:paused}@keyframes ticker-scroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}.footer{color:#6f8497;font-size:11px;margin-top:9px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.stock{grid-column:1/-1}.webcam-card{grid-column:1/-1}.finance-tile{height:360px;background:#f6d777;color:#111827;border-radius:12px;padding:10px;overflow:auto}.finance-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800}.finance-title small{font-size:9px;font-weight:600}.finance-row{display:grid;grid-template-columns:1fr;gap:1px;align-items:start;padding:3px 4px;font-size:11px}.finance-row strong{text-align:left;font-size:12px}.finance-row input{width:100px;border:0;border-bottom:1px dashed #89722b;background:transparent;text-align:right;font:inherit;color:#111827}.finance-row.dynamic{background:#ffeaa1;border-radius:6px}.finance-total{font-weight:900;border-top:1px solid #8d7730;margin-top:3px;padding-top:5px}.finance-split{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}.finance-stat{background:#e8c751;border-radius:7px;padding:7px;font-size:10px}.finance-stat strong{display:block;font-size:14px;margin-top:2px}.finance-property{margin-top:8px;border-top:2px solid #8d7730;padding-top:8px}.net-worth-row{font-size:15px}.finance-note{font-size:9px;margin-top:6px;color:#5d4a13}.calendar-card{min-height:430px}}@media(max-width:900px){.bottom-grid{grid-template-columns:1fr}.placeholder-tile{height:260px}}@media(max-width:720px){.grid{grid-template-columns:1fr}.stock,.webcam-card{grid-column:auto}.forecast{grid-template-columns:repeat(4,1fr)}}
+</style>
+<style>
+/* Financial summary readability */
+.finance-card .finance-row{font-size:13px!important;line-height:1.25!important;gap:5px!important;padding:4px 0!important;white-space:nowrap!important}
+.finance-card .finance-row strong{font-size:13px!important;font-weight:800!important;white-space:nowrap!important}
+.finance-card .finance-total{font-size:13px!important}
+.finance-card .net-worth-row,.finance-card .net-worth-row strong{font-size:14px!important}
+</style><style>
+main.grid{display:grid!important;grid-template-columns:repeat(24,minmax(0,1fr))!important;gap:12px!important}
+main.grid>.stock{grid-column:span 12!important}
+main.grid>.finance-card,main.grid>.top-placeholder-card{grid-column:span 3!important}
+main.grid>.weather-card{grid-column:span 6!important}
+main.grid>.webcam-card,main.grid>.calendar-card,main.grid>.placeholder-card{grid-column:span 8!important;min-height:380px}
+.finance-card,.top-placeholder-card,.webcam-card,.calendar-card,.placeholder-card{padding:14px;min-width:0}
+.finance-card .finance-tile,.top-placeholder-card .placeholder-tile{height:100%;min-height:360px}
+.placeholder-card .placeholder-tile{height:100%;min-height:350px}
+.finance-card .finance-tile{overflow:auto;padding:8px}
+.finance-row{display:flex!important;justify-content:space-between;align-items:baseline;gap:5px;padding:4px 0!important;font-size:13px!important;line-height:1.25;white-space:nowrap}
+.finance-row strong{margin-left:auto;text-align:right;font-size:13px!important;font-weight:800;white-space:nowrap}
+.net-worth-row,.net-worth-row strong{font-size:14px!important}
+.webcam-card .video{height:335px}
+.calendar-card .calendar-frame{width:100%;height:100%;min-height:350px;border:0;border-radius:12px;background:#fff;display:block}
+.weather-card .stat{white-space:nowrap;font-size:10px;padding:4px 5px}
+.weather-card .stat strong{font-size:10px}
+.weather-card .day{padding:6px 1px;font-size:10px}
+.weather-card .day .icon{font-size:16px;margin:4px 0}
+.weather-card .day .hi{font-size:15px;font-weight:900}
+.weather-card .day .lo{font-size:13px;font-weight:700}
+.ticker-window{overflow:hidden;flex:1;min-width:0;padding:0 14px}
+.ticker-track{display:block!important;padding-left:0!important;animation:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:1;transition:opacity 1.2s ease}
+.ticker-track.is-fading{opacity:0}
+@media(max-width:1250px){main.grid>.stock{grid-column:span 24!important}main.grid>.finance-card,main.grid>.top-placeholder-card{grid-column:span 6!important}main.grid>.weather-card{grid-column:span 12!important}}
+@media(max-width:800px){main.grid>*{grid-column:span 24!important}}
+</style><style>
+/* Bottom bar: tickers left half, FIP player right half */
+.bottom-bar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:stretch}
+.bottom-bar .ticker-stack{margin-top:0;min-width:0}
+.radio-player{display:flex;align-items:center;gap:14px;background:#0c1927;border:1px solid #20364d;border-radius:9px;padding:10px 16px;min-width:0}
+.radio-brand{background:#e2007a;color:#fff;font-weight:900;font-size:18px;letter-spacing:.06em;border-radius:8px;padding:10px 12px;flex:0 0 auto}
+.radio-btn{width:52px;height:52px;border-radius:50%;border:0;background:#f7fbff;color:#07111f;font-size:20px;cursor:pointer;flex:0 0 auto}
+.radio-btn:hover{background:#8bdcff}
+.radio-btn.playing{background:#e2007a;color:#fff}
+.radio-info{flex:1;min-width:0}
+.radio-title{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-status{font-size:12px;color:#9bacbd;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-vol{display:flex;align-items:center;gap:6px;font-size:11px;color:#9bacbd;flex:0 0 auto}
+.radio-vol input{width:110px;accent-color:#e2007a}
+.radio-link{font-size:11px;color:#8bdcff;flex:0 0 auto}
+@media(max-width:1000px){.bottom-bar{grid-template-columns:1fr}.radio-link{display:none}}
+/* Live finance */
+.finance-live{margin-top:8px;font-size:10px;color:#5d4a13;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.finance-row strong{transition:background-color 1.5s ease}
+.flash-up{background:#86efac!important;border-radius:4px}
+.flash-down{background:#fca5a5!important;border-radius:4px}
+</style><style>
+/* Top row: chart 1/2, quotes 1/8, finance 1/8, weather 1/4 */
+main.grid>.quotes-card{grid-column:span 3!important;padding:14px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.stock .quote{height:330px}
+.quote-box{flex:1;background:#0c1927;border:1px solid #20364d;border-radius:12px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.q-head{display:flex;justify-content:space-between;align-items:baseline}
+.q-sym{font-size:22px;font-weight:900}
+.q-ex{font-size:9px;color:#7f93a8;letter-spacing:.1em}
+.q-name{font-size:11px;color:#9bacbd;margin:2px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-price{font-size:26px;font-weight:900;white-space:nowrap}
+.q-price small{font-size:10px;color:#9bacbd;font-weight:600}
+.q-chg{font-size:14px;font-weight:800;margin-top:4px;white-space:nowrap}
+.q-hold{font-size:11px;color:#9bacbd;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-up{color:#34d399}.q-down{color:#f87171}.q-flat{color:#cbd5e1}
+.q-status{font-size:9px;color:#6f8497;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1250px){main.grid>.quotes-card{grid-column:span 6!important}}
+@media(max-width:800px){main.grid>.quotes-card{grid-column:span 24!important}}
+</style><style>
+/* Watchlist (symbol | sparkline | price) */
+main.grid>.quotes-card{container-type:inline-size;display:flex;flex-direction:column;gap:6px}
+.watchlist{flex:1;display:flex;flex-direction:column;min-width:0}
+.wl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"sym price" "name chg" "spark spark";column-gap:8px;row-gap:1px;padding:10px 2px;border-bottom:1px solid #20364d;align-items:center;min-width:0}
+.wl-row:last-child{border-bottom:0}
+.wl-sym{grid-area:sym;font-size:16px;font-weight:900;white-space:nowrap}
+.wl-name{grid-area:name;font-size:11px;color:#9bacbd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wl-price{grid-area:price;font-size:16px;font-weight:800;text-align:right;white-space:nowrap}
+.wl-chg{grid-area:chg;font-size:11px;font-weight:700;text-align:right;white-space:nowrap}
+.wl-spark{grid-area:spark;height:46px;margin-top:6px;min-width:0}
+.wl-spark svg{width:100%;height:100%;display:block}
+.wl-up{color:#34d399}.wl-down{color:#f87171}.wl-flat{color:#cbd5e1}
+@container (min-width:260px){
+  .wl-row{grid-template-columns:minmax(0,1fr) 72px auto;grid-template-areas:"sym spark price" "name spark chg"}
+  .wl-spark{height:34px;margin-top:0}
+}
+</style><style>
+/* Compact watchlist: 2 lines per symbol, rows share tile height */
+.watchlist{display:flex;flex-direction:column;justify-content:space-between}
+.wl-row{flex:1;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"sym price" "spark chg"!important;column-gap:6px;row-gap:0;padding:3px 0!important;min-height:0}
+.wl-sym{font-size:13px!important;overflow:hidden;text-overflow:ellipsis}
+.wl-price{font-size:13px!important}
+.wl-chg{font-size:11px!important}
+.wl-spark{height:14px!important;margin:0!important;align-self:center}
+.wl-name{display:none}
+@container (min-width:260px){.wl-row{grid-template-columns:minmax(0,1fr) 80px auto!important;grid-template-areas:"sym spark price" "sym spark chg"!important}.wl-spark{height:26px!important}}
+</style><style>
+.radio-select{width:100%;max-width:340px;background:#07111f;color:#f7fbff;border:1px solid #2b4a66;border-radius:7px;padding:6px 8px;font-size:14px;font-weight:700;cursor:pointer}
+.radio-select:focus{outline:2px solid #e2007a;outline-offset:1px}
+.radio-brand{min-width:64px;text-align:center;font-size:14px!important;transition:background-color .3s}
+</style><style>
+/* One line per ticker: SYMBOL  price  change(%) */
+.wl-row{grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"sym price chg"!important;column-gap:6px!important;align-items:baseline!important}
+.wl-sym{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-price,.wl-chg{white-space:nowrap;text-align:right}
+.wl-spark{display:none!important}
+@container (min-width:260px){.wl-row{grid-template-columns:minmax(0,1fr) auto auto!important;grid-template-areas:"sym price chg"!important}}
+</style><style>
+/* ALM chart: at least 420px tall */
+section.stock .quote{height:420px!important;min-height:420px!important}
+section.stock .tradingview-widget-container,section.stock .tradingview-widget-container__widget{height:100%!important;min-height:420px}
+</style><style>
+/* Bottom-right family photo slideshow */
+main.grid>.photo-card{grid-column:span 8!important;min-height:380px;padding:14px;min-width:0}
+.photo-slideshow{position:relative;width:100%;height:100%;min-height:350px;overflow:hidden;border-radius:12px;background:#0c1927}
+.photo-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.015);transition:opacity 1.6s ease,transform 8s ease}
+.photo-slide.active{opacity:1;transform:scale(1)}
+.photo-shade{position:absolute;inset:auto 0 0;height:74px;background:linear-gradient(transparent,rgba(0,0,0,.68));pointer-events:none}
+.photo-message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#9bacbd;font-size:13px;line-height:1.45}
+.photo-controls{position:absolute;left:10px;right:10px;bottom:9px;display:flex;align-items:center;justify-content:flex-end;gap:7px;opacity:0;transition:opacity .25s ease}
+.photo-slideshow:hover .photo-controls,.photo-controls:focus-within{opacity:1}
+.photo-controls button{width:29px;height:29px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(7,17,31,.72);color:#fff;cursor:pointer;font-size:12px}
+.photo-controls button:hover{background:rgba(37,99,235,.9)}
+.photo-controls span{font-size:10px;color:#fff;background:rgba(7,17,31,.66);padding:5px 8px;border-radius:12px}
+@media(max-width:1250px){main.grid>.photo-card{grid-column:span 8!important}}
+@media(max-width:800px){main.grid>.photo-card{grid-column:span 24!important}}
+@media(hover:none){.photo-controls{opacity:1}}
+</style><style>
+/* Tight dashboard: zero gaps, 3px internal tile padding */
+.wrap{padding:0!important}
+main.grid{gap:0!important}
+.card{padding:3px!important;border-radius:0!important}
+.webcam-card,.calendar-card,.photo-card,.quotes-card,.finance-card,.weather-card,.stock{padding:3px!important}
+.webcam-card .webcam-tile{height:100%}
+.webcam-card .video{height:100%!important;min-height:374px!important;border-radius:0!important}
+.calendar-card .calendar-frame,.photo-slideshow{min-height:374px!important;border-radius:0!important}
+.bottom-bar{gap:0!important;margin-top:0!important}
+.ticker-stack{gap:0!important}
+.ticker,.radio-player{border-radius:0!important}
+.footer{margin-top:0!important;padding:3px 5px!important}
+/* Vertically centre all 18 market rows in the available tile height */
+.quotes-card{gap:0!important}
+.watchlist{height:100%!important;display:flex!important;flex-direction:column!important;justify-content:center!important;overflow:hidden!important}
+.wl-row{flex:0 0 20px!important;min-height:20px!important;padding:0 1px!important;column-gap:4px!important;line-height:20px!important;align-items:center!important}
+.wl-sym,.wl-price{font-size:11px!important;line-height:20px!important}
+.wl-chg{font-size:9px!important;line-height:20px!important}
+.q-status{font-size:8px!important;line-height:12px!important;height:12px!important;margin:0 2px!important;flex:0 0 12px!important}
+/* Cross-fade only: no photo zoom or movement */
+.photo-slide{transform:none!important;transition:opacity 1.6s ease!important}
+.photo-slide.active{transform:none!important}
+</style><style>
+/* Slightly rounded calendar and photo tiles */
+.calendar-card .calendar-frame,.photo-slideshow{border-radius:8px!important;overflow:hidden!important}
+/* Larger Wind / Humidity / Precip. row */
+.weather-card .stat,.weather-card .stat strong{font-size:12px!important}
+/* Larger day names (Today / Wed / Thu ...) without changing temperatures */
+.weather-card .day{font-size:12px!important}
+.weather-card .day .hi{font-size:15px!important}
+.weather-card .day .lo{font-size:13px!important}
+</style><style>
+/* Webcam fills its tile, same height as calendar and photos */
+main.grid>.webcam-card{display:flex!important;flex-direction:column!important}
+.webcam-card .webcam-tile{flex:1 1 auto!important;display:flex!important;min-height:0!important}
+.webcam-card .video{position:relative!important;flex:1 1 auto!important;height:auto!important;min-height:374px!important;overflow:hidden!important;container-type:size}
+.webcam-card .video iframe{position:absolute!important;top:50%!important;left:50%!important;
+  width:max(100cqw,177.78cqh)!important;height:max(100cqh,56.25cqw)!important;
+  transform:translate(-50%,-50%)!important;border:0!important}
+</style><style>
+.ticker.sask .ticker-label{background:#7c3aed}
+.radio-now{font-size:13px;font-weight:700;color:#f7fbff;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio-now .np-artist{color:#9bacbd;font-weight:600}
+</style><style>
+/* ALM chart fills full tile height (note removed) */
+main.grid>section.stock{display:flex!important;flex-direction:column!important}
+section.stock .quote{flex:1 1 auto!important;height:auto!important;min-height:440px!important}
+section.stock .tradingview-widget-container,section.stock .tradingview-widget-container__widget{height:100%!important;min-height:440px!important}
+</style><script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<style id="layoutEditorStyles">
+/* Editable dashboard layout. Normal mode keeps all widgets interactive. */
+main.grid{grid-template-columns:repeat(24,minmax(0,1fr))!important;grid-auto-flow:row dense;align-items:stretch}
+main.grid>.card{grid-column:span var(--widget-cols,8)!important;height:var(--widget-height,390px)!important;min-height:0!important;position:relative;overflow:hidden}
+main.grid>.card.stock{--widget-cols:12;--widget-height:470px}
+main.grid>.card.quotes-card{--widget-cols:3;--widget-height:470px}
+main.grid>.card.finance-card{--widget-cols:3;--widget-height:470px}
+main.grid>.card.weather-card{--widget-cols:6;--widget-height:470px}
+main.grid>.card.webcam-card,main.grid>.card.calendar-card,main.grid>.card.photo-card{--widget-cols:8;--widget-height:390px}
+main.grid>.card .calendar-frame{min-height:0!important;height:100%!important}
+main.grid>.card .video,main.grid>.card .photo-slideshow{min-height:0!important;height:100%!important}
+main.grid>.card .finance-tile{min-height:0!important;height:100%!important}
+main.grid>.card.stock .quote{min-height:0!important;height:100%!important}
+main.grid>.card.stock .tradingview-widget-container,main.grid>.card.stock .tradingview-widget-container__widget{min-height:0!important;height:100%!important}
+.layout-tools{display:flex;gap:6px;align-items:center;margin-left:14px}
+.layout-tools button{background:#193b56;color:#fff;border:1px solid #4b718d;border-radius:6px;padding:5px 9px;cursor:pointer;font-size:12px}
+.layout-tools button:focus-visible,.widget-drag:focus-visible,.widget-resize:focus-visible{outline:2px solid #8bdcff;outline-offset:2px}
+.layout-tools button[hidden]{display:none}
+.layout-status{font-size:11px;color:#9bacbd}
+.widget-drag,.widget-resize{display:none;position:absolute;z-index:30;background:#0879ac;color:white;border:1px solid #b9e7ff;cursor:grab}
+.widget-drag{top:4px;left:4px;border-radius:5px;padding:5px 9px;font-size:12px;touch-action:none}
+.widget-resize{bottom:2px;right:2px;border-radius:6px 0 0 0;width:28px;height:28px;cursor:nwse-resize;touch-action:none;font-size:19px}
+body.layout-editing main.grid>.card{outline:2px dashed #37b9ed;outline-offset:-3px}
+body.layout-editing .widget-drag,body.layout-editing .widget-resize{display:block}
+body.layout-editing main.grid>.card.drag-over{outline:3px solid #facc15}
+@media(max-width:800px){main.grid>.card{grid-column:span 24!important;width:100%}}
+</style></head>
+<body>
+<div class="wrap">
+<div class="top"><div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px"><div class="kicker">Andrew's live dashboard</div><div class="layout-tools"><button id="layoutEdit" type="button">Edit layout</button><button id="layoutSave" type="button" hidden>Save layout</button><button id="layoutReset" type="button" hidden>Reset</button><span class="layout-status" id="layoutStatus" aria-live="polite"></span></div></div><div><span class="muted">Mountain time </span><span class="clock" id="clock">--:--</span></div></div>
+<main class="grid"><section class="card stock">
+<div class="quote"><div class="tradingview-widget-container" style="height:100%;width:100%">
+<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+<script async="" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" type="text/javascript">
+  {
+    "autosize": true,
+    "symbol": "NASDAQ:ALM",
+    "interval": "D",
+    "timezone": "America/Regina",
+    "theme": "light",
+    "style": "1",
+    "locale": "en",
+    "allow_symbol_change": false,
+    "hide_side_toolbar": true,
+    "hide_top_toolbar": false,
+    "withdateranges": true,
+    "save_image": false,
+    "calendar": false,
+    "support_host": "https://www.tradingview.com"
+  }
+  </script>
+</div></div>
+
+</section><section class="card quotes-card"><div class="watchlist" id="watchlist"></div><div class="q-status" id="quoteStatus">Quotes: connecting…</div></section><section class="card finance-card"><div class="finance-tile">
+<div class="finance-row" id="finAlmontyRow"><span>Almonty</span><strong id="finAlmonty">$2,109,689</strong></div>
+<div class="finance-row"><span>PEPP</span><strong>$1,002,196</strong></div>
+<div class="finance-row"><span>Wolf RRSP</span><strong>$684,507</strong></div>
+<div class="finance-row"><span>Wolf Mrkt</span><strong>$133,648</strong></div>
+<div class="finance-row"><span>N-Reg. Fun</span><strong>$12,060</strong></div>
+<div class="finance-row"><span>GRRSP</span><strong>$15,617</strong></div>
+<div class="finance-row"><span>RESP</span><strong>$111,393</strong></div>
+<div class="finance-row"><span>ITF</span><strong>$23,158</strong></div>
+<div class="finance-row finance-total"><span>Savings</span><strong id="finSavings">$3,957,717</strong></div>
+<div class="finance-row finance-property"><span>Canmore</span><strong>$319,000</strong></div>
+<div class="finance-row finance-total net-worth-row"><span>Net Worth</span><strong id="finNetWorth">$4,276,717</strong></div>
+<div class="finance-live" id="finStatus" title="Click to set or change the Finnhub API key">Live: connecting…</div></div></section><section class="card weather-card">
+<div class="weather-city"><h3>Regina, Saskatchewan</h3><div class="weather-loading" id="reginaLoading">Loading weather…</div><div id="reginaWeather" style="display:none"></div><div class="error" id="reginaError"></div></div>
+<div class="weather-city"><h3>Canmore, Alberta</h3><div class="weather-loading" id="canmoreLoading">Loading weather…</div><div id="canmoreWeather" style="display:none"></div><div class="error" id="canmoreError"></div></div>
+</section><section class="card webcam-card"><div class="webcam-tile"><div class="video"><iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" data-src="https://www.youtube.com/embed/RdRmXqnBZ-c?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0" id="halingWebcamFrame" name="halingWebcamFrame" referrerpolicy="strict-origin-when-cross-origin" src="about:blank" title="Ha Ling Peak live webcam"></iframe></div></div></section><section class="card calendar-card">
+<iframe class="calendar-frame" data-src="https://calendar.google.com/calendar/embed?src=munro306%40gmail.com&amp;src=rv2p0s9k59nvjup00q2547dq7m366oh2%40import.calendar.google.com&amp;src=c2e1fbb3ea22fd05c19e62cfb07b2d767a2c7fd039aea7cb8d3485bd4f713494%40group.calendar.google.com&amp;src=77e989c1kdkdvr3vo647o4kbor562sjs%40import.calendar.google.com&amp;src=01rb59pdu2n7o15fctsu4qon9htalmg4%40import.calendar.google.com&amp;src=ehs8067n96jguldfs26759pajfeafldo%40import.calendar.google.com&amp;src=kq8v9ib8o07nss1oqdmlu48nvbmhivl5%40import.calendar.google.com&amp;ctz=America%2FRegina&amp;mode=AGENDA" frameborder="0" id="familyCalendarFrame" name="familyCalendarFrame" scrolling="no" src="about:blank" title="Google family calendar"></iframe>
+</section><section class="card photo-card">
+<div aria-label="Family photo slideshow" class="photo-slideshow" id="familySlideshow">
+<img alt="Family slideshow photo" class="photo-slide active" id="photoSlideA"/>
+<img alt="Family slideshow photo" class="photo-slide" id="photoSlideB"/>
+<div class="photo-shade"></div>
+<div class="photo-message" id="photoMessage">Looking for photos…</div>
+<div class="photo-controls">
+<button aria-label="Previous photo" id="photoPrev" title="Previous photo" type="button">❮</button>
+<span id="photoCount">0 / 0</span>
+<button aria-label="Next photo" id="photoNext" title="Next photo" type="button">❯</button>
+<button aria-label="Pause slideshow" id="photoPause" title="Pause slideshow" type="button">❚❚</button>
+</div>
+</div>
+</section></main>
+<div class="bottom-bar"><div aria-label="Live information headlines" class="ticker-stack">
+<div class="ticker news"><div class="ticker-label">News</div><div class="ticker-window"><div class="ticker-track" id="newsTicker"><span>Loading live CBC News headlines…</span></div></div></div>
+<div class="ticker sports"><div class="ticker-label">Sports</div><div class="ticker-window"><div class="ticker-track" id="sportsTicker"><span>Loading live CBC Sports headlines…</span></div></div></div>
+<div class="ticker business"><div class="ticker-label">Business</div><div class="ticker-window"><div class="ticker-track" id="businessTicker"><span>Loading live CBC Business headlines…</span></div></div></div>
+<div class="ticker sask"><div class="ticker-label">Sask</div><div class="ticker-window"><div class="ticker-track" id="saskTicker"><span>Loading Saskatchewan headlines…</span></div></div></div>
+</div>
+<div aria-label="Radio player" class="radio-player">
+<div class="radio-brand" id="radioBrand">FIP</div>
+<button aria-label="Play" class="radio-btn" id="fipPlay" type="button">▶</button>
+<div class="radio-info">
+<select aria-label="Choose station" class="radio-select" id="radioStation"></select>
+<div class="radio-status" id="fipStatus">Live stream · press play</div>
+<div class="radio-now" id="radioNow">♫ —</div>
+</div>
+<label class="radio-vol"><span>Vol</span><input id="fipVolume" max="1" min="0" step="0.05" type="range" value="0.6"/></label>
+<a class="radio-link" href="https://www.radiofrance.fr/fip" id="radioLink" rel="noopener noreferrer" target="_blank">Website</a>
+<a class="radio-link" href="https://music.apple.com/ca/station/apple-music-1/ra.978194965" rel="noopener noreferrer" target="_blank" title="Opens Apple Music 1 in a new tab">Apple Music 1 &#8599;</a>
+<audio id="fipAudio" preload="none"></audio>
+</div></div>
+<div class="footer">Weather and live feeds refresh every 15 minutes. Headlines fade every 15 seconds; click a label to refresh. ALM value refreshes every 60 seconds.</div>
+</div>
+<script>
+const weatherMap={0:['Clear','☀️'],1:['Mainly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Overcast','☁️'],45:['Fog','🌫️'],48:['Rime fog','🌫️'],51:['Drizzle','🌦️'],53:['Drizzle','🌦️'],55:['Heavy drizzle','🌧️'],61:['Light rain','🌦️'],63:['Rain','🌧️'],65:['Heavy rain','🌧️'],71:['Light snow','🌨️'],73:['Snow','❄️'],75:['Heavy snow','❄️'],80:['Rain showers','🌦️'],81:['Rain showers','🌧️'],82:['Heavy showers','⛈️'],85:['Snow showers','🌨️'],86:['Heavy snow showers','❄️'],95:['Thunderstorm','⛈️']};
+const info=c=>weatherMap[c]||['Conditions','🌡️'];
+function updateClock(){document.getElementById('clock').textContent=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Regina',hour:'numeric',minute:'2-digit'}).format(new Date())}updateClock();setInterval(updateClock,1000);
+function weatherUrl(lat,lon,tz){return `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm&timezone=${encodeURIComponent(tz)}&forecast_days=7`}
+function renderWeather(w){const wi=info(w.current.weather_code);return `<div class="current"><div class="temp">${Math.round(w.current.temperature_2m)}°C</div><div class="current-details"><div>${wi[0]}</div><div class="feels">Feels like ${Math.round(w.current.apparent_temperature)}°C</div></div><div class="weatherIcon">${wi[1]}</div></div><div class="stats"><div class="stat">Wind <strong>${Math.round(w.current.wind_speed_10m)} km/h</strong></div><div class="stat">Humidity <strong>${w.current.relative_humidity_2m}%</strong></div><div class="stat">Precip. <strong>${w.current.precipitation} mm</strong></div></div><div class="forecast">${w.daily.time.map((d,i)=>{const x=info(w.daily.weather_code[i]);const day=i===0?'Today':new Intl.DateTimeFormat('en-CA',{weekday:'short'}).format(new Date(d+'T12:00:00'));return `<div class="day"><div>${day}</div><div class="icon">${x[1]}</div><div class="hi">${Math.round(w.daily.temperature_2m_max[i])}°</div><div class="lo">${Math.round(w.daily.temperature_2m_min[i])}°</div></div>`}).join('')}</div>`}
+async function loadCity(p,lat,lon,tz){const l=document.getElementById(p+'Loading'),b=document.getElementById(p+'Weather'),e=document.getElementById(p+'Error');try{const r=await fetch(weatherUrl(lat,lon,tz));if(!r.ok)throw Error();b.innerHTML=renderWeather(await r.json());b.style.display='block';l.style.display='none'}catch(_){l.style.display='none';e.textContent='Could not load weather.'}}
+function loadAll(){loadCity('regina',50.4452,-104.6189,'America/Regina');loadCity('canmore',51.089,-115.359,'America/Edmonton')}loadAll();setInterval(loadAll,900000);
+
+/* ===== Headline tickers: several sources per category, several fetch routes ===== */
+const LIVE_FEEDS={
+  news:['https://www.cbc.ca/webfeed/rss/rss-topstories','https://globalnews.ca/feed/','https://www.cbc.ca/webfeed/rss/rss-canada'],
+  sports:['https://www.cbc.ca/webfeed/rss/rss-sports','https://globalnews.ca/sports/feed/','https://www.tsn.ca/datafiles/rss/Stories.xml'],
+  business:['https://www.cbc.ca/webfeed/rss/rss-business','https://globalnews.ca/money/feed/','https://financialpost.com/feed'],
+  sask:['https://www.cbc.ca/webfeed/rss/rss-canada-saskatchewan','https://globalnews.ca/regina/feed/','https://regina.ctvnews.ca/rss/ctv-news-regina-1.822392']
+};
+function safeText(value){const d=document.createElement('div');d.textContent=value||'';return d.innerHTML}
+function parseRssXml(text){
+  const doc=new DOMParser().parseFromString(text,'text/xml');
+  const nodes=[...doc.querySelectorAll('item, entry')];
+  return nodes.map(n=>{
+    const t=n.querySelector('title');const l=n.querySelector('link');
+    return {title:t?t.textContent.trim():'',link:l?(l.getAttribute('href')||l.textContent.trim()):'#'};
+  }).filter(x=>x.title);
+}
+async function fetchFeed(url){
+  // Route 1: rss2json (JSON)
+  try{
+    const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(url),{cache:'no-store'});
+    if(r.ok){const d=await r.json();if(d.status==='ok'&&d.items&&d.items.length)return d.items.map(i=>({title:i.title,link:i.link}));}
+  }catch(_){}
+  // Routes 2-3: raw XML through public CORS proxies
+  const proxies=[u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
+  for(const px of proxies){
+    try{const r=await fetch(px(url),{cache:'no-store'});if(r.ok){const items=parseRssXml(await r.text());if(items.length)return items;}}catch(_){}
+  }
+  throw new Error('unavailable');
+}
+const tickerState={};Object.keys(LIVE_FEEDS).forEach(k=>tickerState[k]={items:[],index:0,timer:null});
+function showTickerItem(type,immediate=false){
+  const target=document.getElementById(type+'Ticker'),state=tickerState[type];
+  if(!state.items.length)return;
+  const item=state.items[state.index%state.items.length];
+  const render=()=>{target.innerHTML=`<a href="${item.link}" target="_blank" rel="noopener noreferrer">${safeText(item.title)}</a>`;target.classList.remove('is-fading')};
+  if(immediate){render();return}
+  target.classList.add('is-fading');setTimeout(render,1200);
+}
+function startTickerRotation(type){const state=tickerState[type];clearInterval(state.timer);state.timer=setInterval(()=>{state.index=(state.index+1)%state.items.length;showTickerItem(type)},15*1000)}
+async function loadTicker(type){
+  const target=document.getElementById(type+'Ticker'),state=tickerState[type];
+  for(const url of LIVE_FEEDS[type]){
+    try{
+      const items=await fetchFeed(url);
+      state.items=items.slice(0,15);state.index=0;showTickerItem(type,true);startTickerRotation(type);return;
+    }catch(_){}
+  }
+  if(!state.items.length){clearInterval(state.timer);target.innerHTML='<span>Headlines unavailable right now. Click the label to retry.</span>'}
+}
+function loadAllTickers(){Object.keys(LIVE_FEEDS).forEach((k,i)=>setTimeout(()=>loadTicker(k),i*700))}
+loadAllTickers();setInterval(loadAllTickers,15*60*1000);
+document.querySelectorAll('.ticker').forEach(t=>t.querySelector('.ticker-label').addEventListener('click',()=>loadTicker(t.classList[1])));
+
+
+
+
+</script>
+<script>
+// Force correct iframe sources (prevents browsers restoring old webcam into the calendar tile)
+window.addEventListener('load',function(){
+  ['familyCalendarFrame','halingWebcamFrame'].forEach(function(id){
+    var f=document.getElementById(id);
+    if(f&&f.dataset.src){f.src=f.dataset.src;}
+  });
+});
+</script><script>
+/* ===== Live ALM-linked financial summary =====
+   Almonty value = shares x ALM (USD, Nasdaq) x USD->CAD.
+   Savings = Almonty + PEPP + Wolf RRSP + Wolf Mrkt + N-Reg. Fun + GRRSP
+   (RESP and ITF are the kids' accounts and are excluded). Net Worth = Savings + Canmore.
+   Savings and Net Worth move by the same change as the Almonty row;
+   every other row stays at the value you entered. */
+const FIN={
+  shares:153101,
+  baseAlmonty:2109689,   // Almonty value when the table was last typed in
+  baseSavings:3957717,
+  baseNetWorth:4276717,
+  refreshMs:60000
+};
+const fmtCAD=v=>'$'+Math.round(v).toLocaleString('en-CA');
+const FINNHUB_KEY='d3lptihr01qq28eohh6gd3lptihr01qq28eohh70';
+const finKey=()=>localStorage.getItem('finnhubKey')||FINNHUB_KEY;
+let lastAlm=null, fxCache={rate:null,at:0};
+function setFin(id,val){
+  const el=document.getElementById(id), txt=fmtCAD(val);
+  if(el.textContent===txt)return;
+  const prev=Number(el.textContent.replace(/[^0-9.-]/g,''));
+  el.textContent=txt;
+  el.classList.remove('flash-up','flash-down'); void el.offsetWidth;
+  el.classList.add(val>=prev?'flash-up':'flash-down');
+  setTimeout(()=>el.classList.remove('flash-up','flash-down'),1500);
+}
+async function getFx(){
+  if(fxCache.rate&&Date.now()-fxCache.at<3600000)return fxCache.rate;
+  const urls=['https://api.frankfurter.dev/v1/latest?base=USD&symbols=CAD','https://open.er-api.com/v6/latest/USD'];
+  for(const u of urls){try{const r=await fetch(u,{cache:'no-store'});const d=await r.json();const rate=(d.rates&&d.rates.CAD);if(rate){fxCache={rate,at:Date.now()};return rate}}catch(_){}}
+  throw new Error('FX unavailable');
+}
+async function updateFinance(){
+  const status=document.getElementById('finStatus'), key=finKey();
+  if(!key){status.textContent='Static values · click to enable live';return}
+  try{
+    const [q,fx]=await Promise.all([
+      fetch('https://finnhub.io/api/v1/quote?symbol=ALM&token='+encodeURIComponent(key),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Quote HTTP '+r.status);return r.json()}),
+      getFx()
+    ]);
+    if(!q||!q.c)throw new Error('No ALM price');
+    const alm=FIN.shares*q.c*fx, delta=alm-FIN.baseAlmonty;
+    setFin('finAlmonty',alm);
+    setFin('finSavings',FIN.baseSavings+delta);
+    setFin('finNetWorth',FIN.baseNetWorth+delta);
+    lastAlm=q.c;
+    const t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Regina',hour:'numeric',minute:'2-digit'}).format(new Date());
+    status.textContent=`Live · ALM US$${q.c.toFixed(2)} × ${fx.toFixed(4)} · ${t}`;
+  }catch(e){status.textContent='Live update failed · '+e.message+' · click to change key'}
+}
+document.getElementById('finStatus').addEventListener('click',()=>{
+  const k=prompt('Paste your free Finnhub API key (finnhub.io). Stored only in this browser. Leave blank to use the built-in key.',finKey());
+  if(k===null)return;
+  k.trim()?localStorage.setItem('finnhubKey',k.trim()):localStorage.removeItem('finnhubKey');
+  updateFinance();
+});
+updateFinance();setInterval(updateFinance,FIN.refreshMs);
+
+</script><script>
+/* ===== Watchlist with intraday sparklines (Finnhub quotes) =====
+   Add more symbols here, e.g. {sym:'TSM',name:'Taiwan Semiconductor'} */
+const WATCHLIST=[
+  {sym:'ALM',  label:'ALM',     name:'Almonty Industries'},
+  {sym:'MP',   label:'MP',      name:'MP Materials'},
+  {sym:'REMX', label:'REMX',    name:'Rare Earth/Strategic Metals ETF'},
+  {sym:'SPY',  label:'S&P 500', name:'SPDR S&P 500 ETF (SPY)'},
+  {sym:'QQQ',  label:'Nasdaq',  name:'Invesco QQQ, Nasdaq-100 (QQQ)'},
+  {sym:'USO',  label:'Crude',   name:'US Oil Fund (USO), WTI proxy'},
+  {sym:'GLD',  label:'Gold',    name:'SPDR Gold (GLD)'},
+  {sym:'AAPL', label:'AAPL',    name:'Apple'},
+  {sym:'GOOGL',label:'GOOGL',   name:'Alphabet (Google)'},
+  {sym:'MSFT', label:'MSFT',    name:'Microsoft'},
+  {sym:'NVDA', label:'NVDA',    name:'NVIDIA'},
+  {sym:'AMZN', label:'AMZN',    name:'Amazon'},
+  {sym:'META', label:'META',    name:'Meta Platforms'},
+  {sym:'TSLA', label:'TSLA',    name:'Tesla'},
+  {sym:'UUUU', label:'UUUU',    name:'Energy Fuels'},
+  {sym:'UAMY', label:'UAMY',    name:'United States Antimony'},
+  {sym:'URA',  label:'URA',     name:'Global X Uranium ETF'},
+  {sym:'EWC',  label:'Canada',  name:'iShares MSCI Canada ETF'}
+];
+const HOLD_SHARES=153101;
+const wl=document.getElementById('watchlist');
+WATCHLIST.forEach(w=>{
+  wl.insertAdjacentHTML('beforeend',`<div class="wl-row" id="wl-${w.sym}">
+    <div class="wl-sym" title="${w.name}">${w.label||w.sym}</div>
+    <div class="wl-price">--</div><div class="wl-chg">--</div></div>`);
+});
+function etParts(d=new Date()){
+  const f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);
+  const g=t=>f.find(x=>x.type===t).value;
+  return {date:`${g('year')}-${g('month')}-${g('day')}`,mins:(+g('hour')%24)*60+(+g('minute'))};
+}
+const OPEN=570, CLOSE=960; // 9:30–16:00 ET
+function loadSamples(sym){try{return JSON.parse(localStorage.getItem('spark_'+sym))||{}}catch(_){return {}}}
+function recordSample(sym,q){
+  const et=etParts(); let s=loadSamples(sym);
+  if(s.date!==et.date)s={date:et.date,pts:[]};
+  if(et.mins>=OPEN&&et.mins<=CLOSE+2){
+    const m=Math.min(et.mins,CLOSE), last=s.pts[s.pts.length-1];
+    if(!last||last[0]!==m)s.pts.push([m,q.c]);else last[1]=q.c;
+  }
+  localStorage.setItem('spark_'+sym,JSON.stringify(s));
+  return s;
+}
+function drawSpark(el,q,s){
+  const et=etParts(), today=s.date===et.date;
+  let pts=(today?s.pts:[]).slice();
+  // seed from open when no history yet; full-width if market closed
+  const nowX=(et.mins>=OPEN&&et.mins<=CLOSE)?et.mins:CLOSE;
+  if(!pts.length||pts[0][0]>OPEN+1)pts.unshift([OPEN,q.o||q.pc]);
+  if(pts[pts.length-1][0]<nowX)pts.push([nowX,q.c]);
+  const W=100,H=40,ys=pts.map(p=>p[1]).concat(q.pc);
+  let lo=Math.min(...ys),hi=Math.max(...ys);if(hi-lo<1e-9){hi+=.01;lo-=.01}
+  const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const X=m=>((m-OPEN)/(CLOSE-OPEN))*W, Y=v=>H-((v-lo)/(hi-lo))*H, base=Y(q.pc);
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(2)+' '+Y(p[1]).toFixed(2)).join(' ');
+  const area=line+` L${X(pts[pts.length-1][0]).toFixed(2)} ${base.toFixed(2)} L${X(pts[0][0]).toFixed(2)} ${base.toFixed(2)} Z`;
+  const up=q.c>=q.pc, col=up?'#34d399':'#f87171';
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    <path d="${area}" fill="${col}" fill-opacity=".22"/>
+    <line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#9bacbd" stroke-width="1" stroke-dasharray="1.5 2" vector-effect="non-scaling-stroke"/>
+    <path d="${line}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+const fmtUSD=(v)=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function updateWatchlist(){
+  const key=finKey(), status=document.getElementById('quoteStatus'); let ok=0, almDay=null;
+  await Promise.all(WATCHLIST.map(async w=>{
+    const row=document.getElementById('wl-'+w.sym);
+    try{
+      const r=await fetch('https://finnhub.io/api/v1/quote?symbol='+w.sym+'&token='+encodeURIComponent(key),{cache:'no-store'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const q=await r.json(); if(!q||!q.c)throw new Error('no price');
+      const cls=q.d>0?'wl-up':q.d<0?'wl-down':'wl-flat', sign=q.d>0?'+':'';
+      row.querySelector('.wl-price').textContent=fmtUSD(q.c);
+      const chg=row.querySelector('.wl-chg'); chg.className='wl-chg '+cls;
+      chg.textContent=`${sign}${fmtUSD(q.d)} (${sign}${q.dp.toFixed(2)}%)`;
+      
+      if(w.sym==='ALM')almDay=HOLD_SHARES*q.d;
+      ok++;
+    }catch(e){row.querySelector('.wl-chg').textContent='Unavailable'}
+  }));
+  const t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Regina',hour:'numeric',minute:'2-digit'}).format(new Date());
+  status.textContent=ok?(almDay!==null?`ALM holding ${almDay>=0?'+':'-'}US$${Math.abs(Math.round(almDay)).toLocaleString('en-US')} · `:'')+t:'Quotes unavailable · retrying';
+}
+updateWatchlist();setInterval(updateWatchlist,60000);
+</script><script>
+/* ===== Radio player: 21 commercial-free stations, alphabetical ===== */
+(function(){
+  const STATIONS=[
+    {id:'rpmellow', name:'Radio Paradise Mellow · laid-back mix', short:'RP Mellow', color:'#4d7c0f', site:'https://radioparadise.com/',
+      urls:['https://stream.radioparadise.com/mellow-320','https://stream.radioparadise.com/mellow-128']},
+    {id:'fipjazz', name:'FIP Jazz · classic & modern jazz', short:'FIP Jazz', color:'#9d174d', site:'https://www.radiofrance.fr/fip/radio-jazz',
+      urls:['https://icecast.radiofrance.fr/fipjazz-hifi.aac','https://icecast.radiofrance.fr/fipjazz-midfi.mp3']},
+    {id:'fip', name:'FIP · eclectic (the original)', short:'FIP', color:'#e2007a', site:'https://www.radiofrance.fr/fip',
+      urls:['https://icecast.radiofrance.fr/fip-hifi.aac','https://icecast.radiofrance.fr/fip-midfi.mp3']},
+    {id:'rpmain', name:'Radio Paradise · eclectic rock/indie/world', short:'Radio Paradise', color:'#15803d', site:'https://radioparadise.com/',
+      urls:['https://stream.radioparadise.com/aac-320','https://stream.radioparadise.com/aac-128']},
+    {id:'fipgroove', name:'FIP Groove · funk, soul, hip-hop', short:'FIP Groove', color:'#c2410c', site:'https://www.radiofrance.fr/fip/radio-groove',
+      urls:['https://icecast.radiofrance.fr/fipgroove-hifi.aac','https://icecast.radiofrance.fr/fipgroove-midfi.mp3']},
+    {id:'fipelectro', name:'FIP Electro · electronic, dance', short:'FIP Electro', color:'#1d4ed8', site:'https://www.radiofrance.fr/fip/radio-electro',
+      urls:['https://icecast.radiofrance.fr/fipelectro-hifi.aac','https://icecast.radiofrance.fr/fipelectro-midfi.mp3']},
+    {id:'rprock', name:'Radio Paradise Rock · high energy rock', short:'RP Rock', color:'#b91c1c', site:'https://radioparadise.com/',
+      urls:['https://stream.radioparadise.com/rock-320','https://stream.radioparadise.com/rock-128']},
+    {id:'kexp', name:'KEXP Seattle · indie, alternative, live sessions', short:'KEXP', color:'#334155', site:'https://www.kexp.org/',
+      urls:['https://kexp.streamguys1.com/kexp160.aac','https://kexp-mp3-128.streamguys1.com/kexp128.mp3']},
+    {id:'fiprock', name:'FIP Rock · classic & modern rock', short:'FIP Rock', color:'#991b1b', site:'https://www.radiofrance.fr/fip/radio-rock',
+      urls:['https://icecast.radiofrance.fr/fiprock-hifi.aac','https://icecast.radiofrance.fr/fiprock-midfi.mp3']},
+    {id:'fippop', name:'FIP Pop · pop, past & present', short:'FIP Pop', color:'#db2777', site:'https://www.radiofrance.fr/fip/radio-pop',
+      urls:['https://icecast.radiofrance.fr/fippop-hifi.aac','https://icecast.radiofrance.fr/fippop-midfi.mp3']},
+    {id:'fipworld', name:'FIP Monde · world music', short:'FIP Monde', color:'#0f766e', site:'https://www.radiofrance.fr/fip/radio-monde',
+      urls:['https://icecast.radiofrance.fr/fipworld-hifi.aac','https://icecast.radiofrance.fr/fipworld-midfi.mp3']},
+    {id:'rpglobal', name:'Radio Paradise Global · world, eclectic', short:'RP Global', color:'#166534', site:'https://radioparadise.com/',
+      urls:['https://stream.radioparadise.com/global-320','https://stream.radioparadise.com/global-128']},
+
+    {id:'bbcr1', name:'BBC Radio 1 · current pop & new music', short:'BBC R1', color:'#d6006f', site:'https://www.bbc.co.uk/sounds',
+      urls:['https://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio%3d96000.norewind.m3u8']},
+    {id:'bbcr1dance', name:'BBC Radio 1 Dance · dance & electronic', short:'BBC R1 Dance', color:'#7c3aed', site:'https://www.bbc.co.uk/sounds',
+      urls:['https://as-hls-ww-live.akamaized.net/pool_62063831/live/ww/bbc_radio_one_dance/bbc_radio_one_dance.isml/bbc_radio_one_dance-audio%3d96000.norewind.m3u8']},
+    {id:'bbc1xtra', name:'BBC Radio 1Xtra · hip-hop, R&B, grime', short:'BBC 1Xtra', color:'#111827', site:'https://www.bbc.co.uk/sounds',
+      urls:['https://as-hls-ww-live.akamaized.net/pool_92079267/live/ww/bbc_1xtra/bbc_1xtra.isml/bbc_1xtra-audio%3d96000.norewind.m3u8']},
+    {id:'bbcr2', name:'BBC Radio 2 · pop, rock & classics', short:'BBC R2', color:'#e2470b', site:'https://www.bbc.co.uk/sounds',
+      urls:['https://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d96000.norewind.m3u8']},
+    {id:'bbcr3', name:'BBC Radio 3 · classical & jazz', short:'BBC R3', color:'#9f1239', site:'https://www.bbc.co.uk/sounds',
+      urls:['https://as-hls-ww-live.akamaized.net/pool_23461179/live/ww/bbc_radio_three/bbc_radio_three.isml/bbc_radio_three-audio%3d96000.norewind.m3u8']},
+    {id:'bbc6music', name:'BBC Radio 6 Music · alternative & indie', short:'BBC 6 Music', color:'#0f766e', site:'https://www.bbc.co.uk/sounds',
+      urls:['https://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d96000.norewind.m3u8']},
+    {id:'swissjazz', name:'Radio Swiss Jazz · jazz, soul, blues', short:'Swiss Jazz', color:'#0e7490', site:'https://www.radioswissjazz.ch/en',
+      urls:['https://stream.srg-ssr.ch/srgssr/rsj/mp3/128','https://stream.srg-ssr.ch/m/rsj/mp3_128']},
+    {id:'swisspop', name:'Radio Swiss Pop · pop & soft rock', short:'Swiss Pop', color:'#be123c', site:'https://www.radioswisspop.ch/en',
+      urls:['https://stream.srg-ssr.ch/srgssr/rsp/mp3/128','https://stream.srg-ssr.ch/m/rsp/mp3_128']},
+    {id:'swissclassic', name:'Radio Swiss Classic · classical', short:'Swiss Classic', color:'#6d28d9', site:'https://www.radioswissclassic.ch/en',
+      urls:['https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128','https://stream.srg-ssr.ch/m/rsc_de/mp3_128']},
+    {id:'nts1', name:'NTS 1 · live eclectic DJ radio', short:'NTS 1', color:'#111827', site:'https://www.nts.live/',
+      urls:['https://stream-relay-geo.ntslive.net/stream?client=direct']},
+    {id:'ntspoolside', name:'NTS Poolside · balearic, boogie, sophisti-pop', short:'Poolside', color:'#0891b2', site:'https://www.nts.live/infinite-mixtapes/poolside',
+      urls:['https://stream-mixtape-geo.ntslive.net/mixtape4?client=direct']},
+    {id:'ntsslowfocus', name:'NTS Slow Focus · ambient, deep focus', short:'Slow Focus', color:'#1e3a8a', site:'https://www.nts.live/infinite-mixtapes/slow-focus',
+      urls:['https://stream-mixtape-geo.ntslive.net/mixtape?client=direct']},
+    {id:'ntslowkey', name:'NTS Low Key · lo-fi hip-hop, smooth R&B', short:'Low Key', color:'#7e22ce', site:'https://www.nts.live/infinite-mixtapes/low-key',
+      urls:['https://stream-mixtape-geo.ntslive.net/mixtape2?client=direct']},
+    {id:'ntsmemorylane', name:'NTS Memory Lane · psych, rock, soul classics', short:'Memory Lane', color:'#c2410c', site:'https://www.nts.live/infinite-mixtapes/memory-lane',
+      urls:['https://stream-mixtape-geo.ntslive.net/mixtape6?client=direct']},
+    {id:'nts4floor', name:'NTS 4 To The Floor · house & techno', short:'4 To Floor', color:'#1d4ed8', site:'https://www.nts.live/infinite-mixtapes/4-to-the-floor',
+      urls:['https://stream-mixtape-geo.ntslive.net/mixtape5?client=direct']}
+  ];
+  STATIONS.sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+  const audio=document.getElementById('fipAudio'), btn=document.getElementById('fipPlay'),
+        stat=document.getElementById('fipStatus'), vol=document.getElementById('fipVolume'),
+        sel=document.getElementById('radioStation'), brand=document.getElementById('radioBrand'),
+        link=document.getElementById('radioLink');
+  STATIONS.forEach(s=>sel.insertAdjacentHTML('beforeend',`<option value="${s.id}">${s.name}</option>`));
+  let current=STATIONS.find(s=>s.id===localStorage.getItem('radioStation'))||STATIONS.find(s=>s.id==='fip');
+  let urlIdx=0, wantPlay=false;
+  function applyStation(){
+    sel.value=current.id; brand.textContent=current.short; brand.style.background=current.color;
+    link.href=current.site; localStorage.setItem('radioStation',current.id);
+  }
+  vol.value=localStorage.getItem('fipVolume')||0.6; audio.volume=vol.value;
+  vol.addEventListener('input',()=>{audio.volume=vol.value;localStorage.setItem('fipVolume',vol.value)});
+  function ui(playing,msg){btn.innerHTML=playing?'&#10074;&#10074;':'&#9654;';btn.classList.toggle('playing',playing);btn.setAttribute('aria-label',playing?'Pause':'Play');stat.textContent=msg}
+  let hls=null;
+  function clearHls(){if(hls){hls.destroy();hls=null}}
+  async function start(){
+    wantPlay=true;
+    const u=current.urls[urlIdx];
+    clearHls();
+    const isHls=/\.m3u8/i.test(u);
+    if(isHls&&!audio.canPlayType('application/vnd.apple.mpegurl')&&window.Hls&&Hls.isSupported()){
+      // BBC streams are HLS: play them through hls.js in Chrome / Edge / Firefox
+      hls=new Hls();hls.loadSource(u);hls.attachMedia(audio);
+      hls.on(Hls.Events.ERROR,(ev,d)=>{if(!d.fatal||!wantPlay)return;
+        if(urlIdx<current.urls.length-1){urlIdx++;start()}else{clearHls();ui(false,'Stream error — press play to retry')}});
+    }else{
+      audio.src=(isHls||/somafm\.com/.test(u))?u:u+(u.includes('?')?'&':'?')+'t='+Date.now();
+    }
+    ui(true,'Connecting to '+current.short+'…');
+    try{await audio.play();ui(true,'Live · '+current.short)}
+    catch(e){if(urlIdx<current.urls.length-1){urlIdx++;return start()}ui(false,'Could not start '+current.short+' — try again')}
+  }
+  function stop(){wantPlay=false;clearHls();audio.pause();audio.removeAttribute('src');audio.load();ui(false,'Paused · press play for live')}
+  btn.addEventListener('click',()=>audio.paused||!audio.getAttribute('src')?(urlIdx=0,start()):stop());
+  sel.addEventListener('change',()=>{
+    current=STATIONS.find(s=>s.id===sel.value); urlIdx=0; applyStation();
+    if(wantPlay)start(); else ui(false,current.short+' selected · press play');
+  });
+  audio.addEventListener('waiting',()=>{if(wantPlay)stat.textContent='Buffering…'});
+  audio.addEventListener('playing',()=>stat.textContent='Live · '+current.short);
+  audio.addEventListener('error',()=>{if(wantPlay&&audio.getAttribute('src')){if(urlIdx<current.urls.length-1){urlIdx++;start()}else ui(false,'Stream error — press play to retry')}});
+  applyStation();
+})();
+</script><script>
+/* ===== Family photo slideshow =====
+   Put JPG/JPEG/PNG/WebP files in a repository folder named: Photos
+   On standard GitHub Pages URLs, this script automatically reads that folder.
+   For a custom domain, fill in owner and repo below. */
+(function(){
+  const PHOTO_CONFIG={
+    folder:'Photos',
+    intervalMs:45000,
+    owner:'', // Optional for a custom domain, e.g. 'your-github-name'
+    repo:''   // Optional for a custom domain, e.g. 'your-repository-name'
+  };
+  const allowed=/\.(jpe?g|png|webp|gif)$/i;
+  const msg=document.getElementById('photoMessage'),count=document.getElementById('photoCount');
+  const a=document.getElementById('photoSlideA'),b=document.getElementById('photoSlideB');
+  let photos=[],order=[],position=0,front=a,timer=null,paused=false;
+
+  function githubRepo(){
+    if(PHOTO_CONFIG.owner&&PHOTO_CONFIG.repo)return {owner:PHOTO_CONFIG.owner,repo:PHOTO_CONFIG.repo};
+    const host=location.hostname.toLowerCase();
+    if(!host.endsWith('.github.io'))return null;
+    const owner=host.split('.')[0];
+    const first=location.pathname.split('/').filter(Boolean)[0];
+    return {owner,repo:first||owner+'.github.io'};
+  }
+  function shuffle(list){
+    const x=[...list];
+    for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}
+    return x;
+  }
+  async function discoverPhotos(){
+    const gh=githubRepo();
+    if(gh){
+      const api=`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/contents/${encodeURIComponent(PHOTO_CONFIG.folder)}`;
+      const r=await fetch(api,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+      if(!r.ok)throw new Error(`GitHub folder lookup returned ${r.status}`);
+      const items=await r.json();
+      return items.filter(x=>x.type==='file'&&allowed.test(x.name)).map(x=>x.download_url);
+    }
+    // Custom-domain fallback: photos/photos.json must contain ["photo1.jpg","photo2.jpg"]
+    const r=await fetch(`${PHOTO_CONFIG.folder}/photos.json`,{cache:'no-store'});
+    if(!r.ok)throw new Error('Add owner and repo in PHOTO_CONFIG, or create photos/photos.json');
+    const files=await r.json();
+    return files.filter(x=>allowed.test(x)).map(x=>`${PHOTO_CONFIG.folder}/${encodeURIComponent(x)}`);
+  }
+  function preload(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(src);i.onerror=reject;i.src=src})}
+  async function show(index,direction=1){
+    if(!photos.length)return;
+    position=(index+order.length)%order.length;
+    const src=photos[order[position]],back=front===a?b:a;
+    try{
+      await preload(src);
+      back.src=src;back.classList.add('active');front.classList.remove('active');front=back;
+      msg.style.display='none';count.textContent=`${position+1} / ${photos.length}`;
+    }catch(_){
+      order.splice(position,1);
+      if(order.length)show(direction>0?position:position-1,direction); else fail('No supported photos could be loaded.');
+    }
+  }
+  function next(){if(position===order.length-1){order=shuffle(order);position=-1}show(position+1,1)}
+  function previous(){show(position-1,-1)}
+  function restart(){clearInterval(timer);if(!paused&&photos.length>1)timer=setInterval(next,PHOTO_CONFIG.intervalMs)}
+  function fail(text){msg.style.display='flex';msg.innerHTML=text;count.textContent='0 / 0'}
+  document.getElementById('photoNext').addEventListener('click',()=>{next();restart()});
+  document.getElementById('photoPrev').addEventListener('click',()=>{previous();restart()});
+  document.getElementById('photoPause').addEventListener('click',function(){
+    paused=!paused;this.innerHTML=paused?'&#9654;':'&#10074;&#10074;';
+    this.title=paused?'Resume slideshow':'Pause slideshow';this.setAttribute('aria-label',this.title);restart();
+  });
+  discoverPhotos().then(list=>{
+    photos=list;
+    if(!photos.length){fail('No photos found.<br>Add JPG, JPEG, PNG or WebP files to the <strong>Photos</strong> folder.');return}
+    order=shuffle([...photos.keys()]);show(0);restart();
+  }).catch(e=>fail(`Photo folder not found.<br><small>${e.message}</small>`));
+})();
+</script><script>
+/* ===== Radio now playing (song / artist) ===== */
+(function(){
+  const sel=document.getElementById('radioStation'),out=document.getElementById('radioNow'),audio=document.getElementById('fipAudio');
+  const PROXIES=[u=>u,u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)];
+  async function getJSON(url){
+    for(const px of PROXIES){try{const r=await fetch(px(url),{cache:'no-store'});if(r.ok)return await r.json()}catch(_){}}
+    throw new Error('no data');
+  }
+  const FIP={fip:[7,'fip'],fipjazz:[65,'fip_jazz'],fipgroove:[66,'fip_groove'],fipelectro:[74,'fip_electro'],fiprock:[64,'fip_rock'],fippop:[78,'fip_pop'],fipworld:[69,'fip_world']};
+  const RP={rpmain:0,rpmellow:1,rprock:2,rpglobal:3};
+  const SOMA=[];
+  async function fipNow(id){
+    const [num,slug]=FIP[id];
+    try{ // Radio France page API
+      const d=await getJSON('https://www.radiofrance.fr/fip/api/live/webradios/'+slug);
+      const n=d.now||d;const t=n.firstLine&&(n.firstLine.title||n.firstLine),a=n.secondLine&&(n.secondLine.title||n.secondLine);
+      if(t&&typeof t==='string')return {title:t,artist:typeof a==='string'?a:''};
+      if(n.song)return {title:n.song.title,artist:(n.song.interpreters||[]).join(', ')};
+    }catch(_){}
+    const d=await getJSON('https://api.radiofrance.fr/livemeta/pull/'+num); // legacy live metadata
+    const lv=d.levels[0],st=d.steps[lv.items[lv.position]];
+    return {title:st.title,artist:st.authors||st.performers||''};
+  }
+  async function lookup(id){
+    if(FIP[id])return fipNow(id);
+    if(id in RP){const d=await getJSON('https://api.radioparadise.com/api/now_playing?chan='+RP[id]);return {title:d.title,artist:d.artist}}
+    if(SOMA.includes(id)){const d=await getJSON('https://somafm.com/songs/'+id+'.json');const x=d.songs[0];return {title:x.title,artist:x.artist}}
+    const BBC={bbcr1:'bbc_radio_one',bbcr1dance:'bbc_radio_one_dance',bbc1xtra:'bbc_1xtra',bbcr2:'bbc_radio_two',bbcr3:'bbc_radio_three',bbc6music:'bbc_6music'};
+    if(BBC[id]){const d=await getJSON('https://rms.api.bbc.co.uk/v2/services/'+BBC[id]+'/segments/latest?limit=1');const x=d.data[0];return {title:x.titles.secondary,artist:x.titles.primary}}
+    if(id==='nts1'){const d=await getJSON('https://www.nts.live/api/v2/live');const b=d.results[0].now;return {title:b.broadcast_title,artist:'NTS live show'}}
+    if(id==='kexp'){const d=await getJSON('https://api.kexp.org/v2/plays/?limit=1');const x=d.results[0];
+      if(x.play_type&&x.play_type!=='trackplay')return {title:'DJ talking / airbreak',artist:''};return {title:x.song,artist:x.artist}}
+    throw new Error('unknown');
+  }
+  const esc=v=>{const d=document.createElement('div');d.textContent=v||'';return d.innerHTML};
+  let timer=null,seq=0;
+  async function update(){
+    const id=sel.value,my=++seq;
+    try{
+      const n=await lookup(id);if(my!==seq)return;
+      if(!n||!n.title)throw 0;
+      out.innerHTML='&#9835; '+esc(n.title)+(n.artist?' <span class="np-artist">— '+esc(n.artist)+'</span>':'');
+      out.title=(n.title||'')+(n.artist?' — '+n.artist:'');
+    }catch(_){if(my===seq){out.textContent='♫ Song info unavailable for this station';out.title=''}}
+  }
+  function schedule(){clearInterval(timer);update();timer=setInterval(update,20000)}
+  sel.addEventListener('change',()=>{out.textContent='♫ Loading…';schedule()});
+  audio.addEventListener('playing',schedule);
+  setTimeout(schedule,500);
+})();
+</script><script id="layoutEditorScript">
+(function(){
+  const grid=document.querySelector('main.grid'),cards=Array.from(grid.children).filter(e=>e.classList.contains('card'));
+  const edit=document.getElementById('layoutEdit'),save=document.getElementById('layoutSave'),reset=document.getElementById('layoutReset'),status=document.getElementById('layoutStatus');
+  const key='andrew-dashboard-layout-v1';
+  cards.forEach((card,i)=>{
+    card.dataset.widgetId=['chart','watchlist','finances','weather','webcam','calendar','photos'][i]||'widget'+i;
+    const drag=document.createElement('button');drag.type='button';drag.className='widget-drag';drag.textContent='Move';drag.title='Drag to rearrange';drag.draggable=true;
+    const handle=document.createElement('button');handle.type='button';handle.className='widget-resize';handle.textContent='↘';handle.title='Drag to resize width and height';
+    card.append(drag,handle);
+    drag.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',card.dataset.widgetId);e.dataTransfer.effectAllowed='move'});
+    card.addEventListener('dragover',e=>{if(!document.body.classList.contains('layout-editing'))return;e.preventDefault();card.classList.add('drag-over')});
+    card.addEventListener('dragleave',()=>card.classList.remove('drag-over'));
+    card.addEventListener('drop',e=>{e.preventDefault();card.classList.remove('drag-over');const id=e.dataTransfer.getData('text/plain');const from=cards.find(c=>c.dataset.widgetId===id);if(from&&from!==card)grid.insertBefore(from,card)});
+    handle.addEventListener('pointerdown',e=>{
+      if(!document.body.classList.contains('layout-editing'))return;
+      e.preventDefault();handle.setPointerCapture(e.pointerId);
+      const x=e.clientX,y=e.clientY,initialCols=Number(card.style.getPropertyValue('--widget-cols'))||Number(getComputedStyle(card).getPropertyValue('--widget-cols'))||8;
+      const initialHeight=card.getBoundingClientRect().height;const unit=grid.getBoundingClientRect().width/24;
+      function move(ev){const cols=Math.max(3,Math.min(24,Math.round(initialCols+(ev.clientX-x)/unit)));const height=Math.max(220,Math.min(1100,Math.round((initialHeight+ev.clientY-y)/10)*10));card.style.setProperty('--widget-cols',cols);card.style.setProperty('--widget-height',height+'px')}
+      function stop(){handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',stop);handle.removeEventListener('pointercancel',stop)}
+      handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop);
+    });
+  });
+  const defaults=cards.map(c=>({id:c.dataset.widgetId,cols:Number(getComputedStyle(c).getPropertyValue('--widget-cols'))||8,height:parseInt(getComputedStyle(c).getPropertyValue('--widget-height'))||390}));
+  function apply(data){if(!Array.isArray(data))return;data.forEach(v=>{const c=cards.find(x=>x.dataset.widgetId===v.id);if(!c)return;const cols=Number(v.cols),height=Number(v.height);if(Number.isFinite(cols)&&cols>=3&&cols<=24)c.style.setProperty('--widget-cols',cols);if(Number.isFinite(height)&&height>=220&&height<=1100)c.style.setProperty('--widget-height',height+'px');grid.appendChild(c)})}
+  try{apply(JSON.parse(localStorage.getItem(key)))}catch(e){}
+  function editing(on){document.body.classList.toggle('layout-editing',on);edit.textContent=on?'Cancel editing':'Edit layout';save.hidden=!on;reset.hidden=!on;status.textContent=on?'Drag Move or the corner arrow':''}
+  edit.addEventListener('click',()=>{if(document.body.classList.contains('layout-editing')){try{apply(JSON.parse(localStorage.getItem(key))||defaults)}catch(e){apply(defaults)}editing(false)}else editing(true)});
+  save.addEventListener('click',()=>{const data=Array.from(grid.children).filter(c=>c.dataset.widgetId).map(c=>({id:c.dataset.widgetId,cols:Number(getComputedStyle(c).getPropertyValue('--widget-cols'))||8,height:parseInt(getComputedStyle(c).getPropertyValue('--widget-height'))||390}));try{localStorage.setItem(key,JSON.stringify(data));editing(false);status.textContent='Saved on this browser'}catch(e){status.textContent='Browser blocked layout saving'}});
+  reset.addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}apply(defaults);editing(false);status.textContent='Default layout restored'});
+})();
+</script></body>
+</html>
