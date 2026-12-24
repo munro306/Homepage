@@ -224,22 +224,23 @@ body.layout-editing main.grid>.card.drag-over{outline:3px solid #facc15}
 @media(max-width:800px){main.grid>.card{grid-column:span 24!important;width:100%}}
 </style><style id="dashboard2027Styles">
 /* Default matches the reference screenshot at desktop width. */
-main.grid>.card.stock{--widget-cols:6;--widget-height:365px}
-main.grid>.card.quotes-card{--widget-cols:3;--widget-height:365px}
-main.grid>.card.finance-card{--widget-cols:3;--widget-height:365px}
-main.grid>.card.weather-card{--widget-cols:6;--widget-height:365px}
-main.grid>.card.calendar-card{--widget-cols:6;--widget-height:365px}
-main.grid>.card.webcam-card{--widget-cols:8;--widget-height:405px}
-main.grid>.card.photo-card{--widget-cols:9;--widget-height:405px}
-main.grid>.card.interests-card{--widget-cols:7;--widget-height:405px}
+main.grid>.card.stock{--widget-cols:6;--widget-height:290px}
+main.grid>.card.quotes-card{--widget-cols:3;--widget-height:290px}
+main.grid>.card.finance-card{--widget-cols:3;--widget-height:290px}
+main.grid>.card.weather-card{--widget-cols:6;--widget-height:290px}
+main.grid>.card.calendar-card{--widget-cols:6;--widget-height:290px}
+main.grid>.card.webcam-card{--widget-cols:8;--widget-height:395px}
+main.grid>.card.photo-card{--widget-cols:9;--widget-height:395px}
+main.grid>.card.interests-card{--widget-cols:7;--widget-height:395px}
 /* 20 rows fit within the narrower, shorter watchlist tile. */
 .watchlist{justify-content:center!important}
-.wl-row{flex:0 0 16px!important;min-height:16px!important;line-height:16px!important}
-.wl-sym,.wl-price{font-size:10px!important;line-height:16px!important}
-.wl-chg{font-size:8px!important;line-height:16px!important}
+.wl-row{flex:0 0 17px!important;min-height:17px!important;line-height:17px!important}
+.wl-sym,.wl-price{font-size:12px!important;line-height:17px!important}
+.wl-chg{font-size:9px!important;line-height:17px!important}
 .photo-slideshow{isolation:isolate}
 .photo-slideshow::before{content:"";position:absolute;inset:-22px;background-image:var(--photo-bg,none);background-position:center;background-size:cover;filter:blur(20px) brightness(.45);z-index:0}
-.photo-slide{object-fit:contain!important;object-position:center!important;z-index:1}.photo-shade{z-index:2}.photo-message{z-index:3}.photo-controls{z-index:4}
+.photo-slide{object-fit:contain!important;object-position:center!important;z-index:1}
+.photo-slide.landscape{object-fit:cover!important}.photo-shade{z-index:2}.photo-message{z-index:3}.photo-controls{z-index:4}
 .icloud-album-link{position:absolute;top:9px;right:9px;z-index:5;background:#07111fbb;color:#d9efff;border:1px solid #6b8499;border-radius:5px;padding:5px 7px;font-size:11px;text-decoration:none}
 .interests-card{display:flex;flex-direction:column;gap:9px;background:#0d1d2e!important}
 .interest-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
@@ -271,6 +272,21 @@ main.grid>.card.interests-card{--widget-cols:7;--widget-height:405px}
 .weather-card .day .icon{font-size:14px!important;line-height:17px!important;margin:1px 0!important}
 .weather-card .day .hi{font-size:13px!important;line-height:16px!important}
 .weather-card .day .lo{font-size:12px!important;line-height:15px!important}
+</style><style id="featuredNewsStyles">
+.interests-card{display:flex!important;min-width:0;overflow:hidden!important;background:#0d1d2e!important}
+.news-reader{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;padding:13px 14px 10px;color:#e8f4ff}
+.news-top{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0}
+.news-category{font-size:12px;font-weight:900;letter-spacing:.09em;color:#8bdcff;text-transform:uppercase}
+.news-source{font-size:10px;color:#a7b7c8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.news-main{flex:1;min-height:0;overflow:auto;padding:15px 1px 6px}
+.news-headline{display:block;color:#fff;text-decoration:none;font-size:20px;font-weight:800;line-height:1.23}
+.news-headline:hover{color:#8bdcff}
+.news-summary{color:#c0d0df;font-size:14px;line-height:1.45;margin:13px 0 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.news-bottom{display:flex;align-items:center;gap:8px;border-top:1px solid #29445c;padding-top:9px;font-size:11px;color:#a7b7c8}
+.news-bottom button{background:#193b56;border:1px solid #3e6685;color:#fff;border-radius:5px;padding:5px 9px;cursor:pointer}
+.news-bottom a{color:#8bdcff;margin-left:auto;white-space:nowrap;text-decoration:none}
+.news-progress{height:3px;background:#20364d;margin-top:8px;border-radius:2px;overflow:hidden}
+.news-progress>div{height:100%;width:0;background:#37b9ed;transition:width .3s linear}
 </style></head>
 <body>
 <div class="wrap">
@@ -284,7 +300,7 @@ main.grid>.card.interests-card{--widget-cols:7;--widget-height:405px}
     "symbol": "NASDAQ:ALM",
     "interval": "D",
     "timezone": "America/Regina",
-    "theme": "light",
+    "theme": "dark",
     "style": "1",
     "locale": "en",
     "allow_symbol_change": false,
@@ -321,16 +337,21 @@ main.grid>.card.interests-card{--widget-cols:7;--widget-height:405px}
 <img alt="Family slideshow photo" class="photo-slide" id="photoSlideB"/>
 <div class="photo-shade"></div>
 <div class="photo-message" id="photoMessage">Connecting to iCloud Photos…</div>
-<a class="icloud-album-link" href="https://photos.icloud.com/shared/album/0a1vlIfs9kcitu8aMNy-B6uTA" target="_blank" rel="noopener noreferrer" title="Open Dashboard Photos on iCloud">iCloud album ↗</a><div class="photo-controls">
+<div class="photo-controls">
 <button aria-label="Previous photo" id="photoPrev" title="Previous photo" type="button">❮</button>
 <span id="photoCount">0 / 0</span>
 <button aria-label="Next photo" id="photoNext" title="Next photo" type="button">❯</button>
 <button aria-label="Pause slideshow" id="photoPause" title="Pause slideshow" type="button">❚❚</button>
 </div>
 </div>
-</section><section class="card interests-card" aria-label="Investing family and recreation">
-<div class="interest-tabs"><button type="button" class="interest-tab selected" data-topic="invest" aria-pressed="true">Investing</button><button type="button" class="interest-tab" data-topic="family" aria-pressed="false">Family</button><button type="button" class="interest-tab" data-topic="recreation" aria-pressed="false">Recreation</button></div>
-<div class="interest-body" id="interestBody" aria-live="polite"></div>
+</section><section class="card interests-card" aria-label="Featured news stories">
+  <div class="news-reader" id="newsReader">
+    <div class="news-top"><span class="news-category" id="storyCategory">FEATURED NEWS</span><span class="news-source" id="storySource">Loading headlines…</span></div>
+    <div class="news-main"><a id="storyHeadline" class="news-headline" href="#" target="_blank" rel="noopener noreferrer">Loading the latest stories…</a>
+    <p id="storySummary" class="news-summary">Stories rotate automatically through markets, mining, world, Canada, Saskatchewan, technology, sports, outdoors, business, science, travel and entertainment.</p></div>
+    <div class="news-bottom"><button type="button" id="storyPrev" aria-label="Previous story">&#10094;</button><span id="storyCount">Connecting…</span><button type="button" id="storyNext" aria-label="Next story">&#10095;</button><button type="button" id="storyPause" aria-label="Pause news rotation">Pause</button><a id="storyRead" href="#" target="_blank" rel="noopener noreferrer">Read article ↗</a></div>
+    <div class="news-progress"><div id="storyProgress"></div></div>
+  </div>
 </section></main>
 <div class="bottom-bar"><div aria-label="Live information headlines" class="ticker-stack">
 <div class="ticker news"><div class="ticker-label">News</div><div class="ticker-window"><div class="ticker-track" id="newsTicker"><span>Loading live CBC News headlines…</span></div></div></div>
@@ -505,12 +526,10 @@ updateFinance();setInterval(updateFinance,FIN.refreshMs);
     {sym:'AMZN',label:'AMZN',name:'Amazon'},
     {sym:'META',label:'META',name:'Meta Platforms'},
     {sym:'NVDA',label:'NVDA',name:'NVIDIA'},
-    {sym:'TSM',label:'TSM',name:'Taiwan Semiconductor'},
     {sym:'TSLA',label:'TSLA',name:'Tesla'},
-    {sym:'USO',label:'Crude',name:'US Oil Fund'},
+    {sym:'WTI',label:'WTI',name:'WTI Cushing spot, USD/barrel (EIA daily)'},
     {sym:'GLD',label:'Gold',name:'SPDR Gold ETF'},
     {sym:'COPX',label:'Copper',name:'Global X Copper Miners ETF'},
-    {sym:'EWC',label:'Canada',name:'iShares MSCI Canada ETF'}
   ];
 const HOLD_SHARES=153101;
 const wl=document.getElementById('watchlist');
@@ -560,8 +579,23 @@ async function updateWatchlist(){
   const key=finKey(), status=document.getElementById('quoteStatus'); let ok=0, almDay=null;
   await Promise.all(WATCHLIST.map(async w=>{
     const row=document.getElementById('wl-'+w.sym);
-    try{
-      const r=await fetch('https://finnhub.io/api/v1/quote?symbol='+w.sym+'&token='+encodeURIComponent(key),{cache:'no-store'});
+      try{
+        if(w.sym==='WTI'){
+          const eiaKey=localStorage.getItem('eiaApiKey')||'DEMO_KEY';
+          const endpoint='https://api.eia.gov/v2/petroleum/pri/spt/data/?frequency=daily&data[0]=value&facets[series][]=RWTC&sort[0][column]=period&sort[0][direction]=desc&length=2&api_key='+encodeURIComponent(eiaKey);
+          const response=await fetch(endpoint,{cache:'no-store'});
+          if(!response.ok)throw Error('EIA HTTP '+response.status);
+          const payload=await response.json(),rows=payload.response?.data||[];
+          const price=Number(rows[0]?.value),previous=Number(rows[1]?.value);
+          if(!Number.isFinite(price)||price<=0)throw Error('WTI spot unavailable');
+          row.querySelector('.wl-price').textContent='$'+price.toFixed(2);
+          const change=row.querySelector('.wl-chg');
+          change.className='wl-chg '+(Number.isFinite(previous)?price>previous?'wl-up':price<previous?'wl-down':'wl-flat':'wl-flat');
+          change.textContent=Number.isFinite(previous)&&previous>0?(price-previous>=0?'+':'')+(price-previous).toFixed(2)+' ('+((price-previous)/previous*100).toFixed(2)+'%)':'daily';
+          row.title='WTI Cushing spot USD/barrel, EIA observation '+(rows[0]?.period||'');
+          ok++;return;
+        }
+        const r=await fetch('https://finnhub.io/api/v1/quote?symbol='+w.sym+'&token='+encodeURIComponent(key),{cache:'no-store'});
       if(!r.ok)throw new Error('HTTP '+r.status);
       const q=await r.json(); if(!q||!q.c)throw new Error('no price');
       const cls=q.d>0?'wl-up':q.d<0?'wl-down':'wl-flat', sign=q.d>0?'+':'';
@@ -695,13 +729,13 @@ updateWatchlist();setInterval(updateWatchlist,60000);
     let photos=[],order=[],position=0,front=a,timer=null,paused=false,busy=false;
     function shuffle(items){const x=[...items];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
     function notice(text){msg.style.display='flex';msg.textContent=text;count.textContent='0 / 0'}
-    function preload(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=resolve;im.onerror=reject;im.src=src})}
+    function preload(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
     async function show(index){
       if(!order.length||busy)return;busy=true;
       position=(index+order.length)%order.length;
       const src=photos[order[position]],back=front===a?b:a;
       try{
-        await preload(src);back.src=src;
+        const img=await preload(src);back.classList.toggle('landscape',img.naturalWidth>=img.naturalHeight);back.src=src;
         slideshow.style.setProperty('--photo-bg',`url("${src.replace(/"/g,'')}")`);
         back.classList.add('active');front.classList.remove('active');front=back;
         msg.style.display='none';count.textContent=`${position+1} / ${photos.length}`;
@@ -710,7 +744,7 @@ updateWatchlist();setInterval(updateWatchlist,60000);
     function next(){if(!order.length)return;if(position===order.length-1){order=shuffle(order);position=-1}show(position+1)}
     function restart(){clearInterval(timer);if(!paused&&photos.length>1)timer=setInterval(next,30000)}
     async function refresh(){
-      if(!ICLOUD_WORKER_URL){notice('iCloud connection needs setup. Click “Connect iCloud” below.');return}
+      if(!ICLOUD_WORKER_URL){notice('iCloud connection needs setup. Configure the Worker URL in browser storage.');return}
       try{
         const url=ICLOUD_WORKER_URL.replace(/\/$/,'')+'/photos?ts='+Date.now();
         const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
@@ -725,10 +759,6 @@ updateWatchlist();setInterval(updateWatchlist,60000);
     document.getElementById('photoNext').addEventListener('click',()=>{next();restart()});
     document.getElementById('photoPrev').addEventListener('click',()=>{show(position-1);restart()});
     document.getElementById('photoPause').addEventListener('click',function(){paused=!paused;this.innerHTML=paused?'&#9654;':'&#10074;&#10074;';this.title=paused?'Resume slideshow':'Pause slideshow';restart()});
-    const connect=document.createElement('button');connect.type='button';connect.textContent='Connect iCloud';connect.title='Set the Cloudflare Worker URL for iCloud photos';
-    connect.style.cssText='position:absolute;left:9px;top:9px;z-index:6;background:#10283e;color:white;border:1px solid #6b8499;border-radius:5px;padding:5px 7px;font-size:11px;cursor:pointer';
-    slideshow.appendChild(connect);
-    connect.addEventListener('click',()=>{const value=prompt('Paste your deployed Cloudflare Worker URL (https://...workers.dev). Leave blank to disconnect.',localStorage.getItem('andrewIcloudWorkerUrl')||'');if(value===null)return;const u=value.trim();if(u&&!/^https:\/\/[^\s]+$/.test(u)){alert('Please enter an HTTPS Worker URL.');return}if(u)localStorage.setItem('andrewIcloudWorkerUrl',u);else localStorage.removeItem('andrewIcloudWorkerUrl');location.reload()});
     refresh();setInterval(refresh,15*60*1000);
   })();
   </script><script>
@@ -786,7 +816,7 @@ updateWatchlist();setInterval(updateWatchlist,60000);
 (function(){
   const grid=document.querySelector('main.grid'),cards=Array.from(grid.children).filter(e=>e.classList.contains('card'));
   const edit=document.getElementById('layoutEdit'),save=document.getElementById('layoutSave'),reset=document.getElementById('layoutReset'),status=document.getElementById('layoutStatus');
-  const key='andrew-dashboard-layout-v2'; // New screenshot-based default; older saved layouts remain untouched
+  const key='andrew-dashboard-layout-v3'; // New screenshot-based default; older saved layouts remain untouched
   cards.forEach((card,i)=>{
     card.dataset.widgetId=['chart','watchlist','finances','weather','calendar','webcam','photos','interests'][i]||'widget'+i;
     const drag=document.createElement('button');drag.type='button';drag.className='widget-drag';drag.textContent='Move';drag.title='Drag to rearrange';drag.draggable=true;
@@ -814,17 +844,67 @@ updateWatchlist();setInterval(updateWatchlist,60000);
   save.addEventListener('click',()=>{const data=Array.from(grid.children).filter(c=>c.dataset.widgetId).map(c=>({id:c.dataset.widgetId,cols:Number(getComputedStyle(c).getPropertyValue('--widget-cols'))||8,height:parseInt(getComputedStyle(c).getPropertyValue('--widget-height'))||390}));try{localStorage.setItem(key,JSON.stringify(data));editing(false);status.textContent='Saved on this browser'}catch(e){status.textContent='Browser blocked layout saving'}});
   reset.addEventListener('click',()=>{try{localStorage.removeItem(key)}catch(e){}apply(defaults);editing(false);status.textContent='Default layout restored'});
 })();
-</script><script id="interestsScript">
+</script><script id="featuredNewsScript">
 (function(){
- const tabs=[...document.querySelectorAll('.interest-tab')],body=document.getElementById('interestBody');
- const sections={
-  invest:`<h3>Markets & Almonty</h3><div class="interest-item"><strong>ALM investor updates</strong><small>Company announcements and filings</small><a target="_blank" rel="noopener noreferrer" href="https://almonty.com/">Almonty website ↗</a></div><div class="interest-item"><strong>Commodity watch</strong><small>Tungsten, molybdenum and copper research</small><a target="_blank" rel="noopener noreferrer" href="https://www.fastmarkets.com/">Fastmarkets ↗</a></div><div class="interest-item"><strong>Investor discussions</strong><small>Browse recent ALM conversation</small><a target="_blank" rel="noopener noreferrer" href="https://www.reddit.com/search/?q=Almonty">Reddit search ↗</a></div><p class="interest-note">Links only; no unverified live prices.</p>`,
-  family:`<h3>Family</h3><div class="interest-item"><strong>Dashboard Photos</strong><small>Add photos on your iPhone, then view your shared album.</small><a target="_blank" rel="noopener noreferrer" href="https://photos.icloud.com/shared/album/0a1vlIfs9kcitu8aMNy-B6uTA">Open iCloud album ↗</a></div><div class="interest-item"><strong>Family agenda</strong><small>Birthdays, lessons and appointments are in the calendar above.</small></div><div class="interest-item"><strong>Countdowns</strong><small>Future option: select birthdays, vacations and tournaments from your calendar.</small></div>`,
-  recreation:`<h3>Recreation</h3><div class="interest-item"><strong>Cougar Selects basketball</strong><small>Practice and tournament dates: see your family calendar.</small></div><div class="interest-item"><strong>Canmore & the Bow River</strong><small>River conditions for fly-fishing plans</small><a target="_blank" rel="noopener noreferrer" href="https://rivers.alberta.ca/">Alberta river data ↗</a></div><div class="interest-item"><strong>Mountain recreation</strong><small>Check ski conditions and forecasts</small><a target="_blank" rel="noopener noreferrer" href="https://www.skibanff.com/">SkiBig3 ↗</a></div>`
- };
- function select(topic){tabs.forEach(t=>{const on=t.dataset.topic===topic;t.classList.toggle('selected',on);t.setAttribute('aria-pressed',String(on))});body.innerHTML=sections[topic]||sections.invest}
- tabs.forEach(t=>t.addEventListener('click',()=>select(t.dataset.topic)));
- select('invest');
+  const categories=[
+    {name:'Markets',url:'https://www.cbc.ca/webfeed/rss/rss-business'},
+    {name:'Mining & Commodities',url:'https://www.mining.com/feed/'},
+    {name:'World',url:'https://www.cbc.ca/webfeed/rss/rss-world'},
+    {name:'Canada',url:'https://www.cbc.ca/webfeed/rss/rss-canada'},
+    {name:'Saskatchewan',url:'https://www.cbc.ca/webfeed/rss/rss-canada-saskatchewan'},
+    {name:'Technology & AI',url:'https://techcrunch.com/feed/'},
+    {name:'Sports',url:'https://www.cbc.ca/webfeed/rss/rss-sports'},
+    {name:'Outdoors & Recreation',url:'https://www.outsideonline.com/feed/'},
+    {name:'Business & Economy',url:'https://financialpost.com/feed'},
+    {name:'Science',url:'https://www.sciencedaily.com/rss/top/science.xml'},
+    {name:'Travel',url:'https://www.cntraveler.com/feed/rss'},
+    {name:'Entertainment',url:'https://www.cbc.ca/webfeed/rss/rss-arts'}
+  ];
+  const $=id=>document.getElementById(id),interval=20000;
+  let buckets=new Map(),items=[],index=0,paused=false,at=Date.now();
+  function clean(text){const doc=new DOMParser().parseFromString(text||'','text/html');return (doc.body.textContent||'').replace(/\s+/g,' ').trim()}
+  function normalize(rows,category){return rows.map(r=>({category,title:clean(r.title),summary:clean(r.description||r.contentSnippet||r.summary||''),link:r.link||'#',date:r.pubDate||r.date||'',publisher:r.publisher||new URL(category.url).hostname.replace('www.','')})).filter(x=>x.title&&/^https?:\/\//.test(x.link)).slice(0,8)}
+  async function loadFeed(category){
+    try{
+      const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(category.url),{cache:'no-store'});
+      if(r.ok){const d=await r.json();if(d.status==='ok'&&d.items?.length)return normalize(d.items,category)}
+    }catch(e){}
+    for(const proxy of [u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u)]){
+      try{
+        const r=await fetch(proxy(category.url),{cache:'no-store'});if(!r.ok)continue;
+        const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
+        const rows=[...xml.querySelectorAll('item, entry')].map(node=>({title:node.querySelector('title')?.textContent||'',description:node.querySelector('description, summary')?.textContent||'',link:node.querySelector('link')?.getAttribute('href')||node.querySelector('link')?.textContent||'',pubDate:node.querySelector('pubDate, published')?.textContent||''}));
+        if(rows.length)return normalize(rows,category);
+      }catch(e){}
+    }
+    return [];
+  }
+  function rebuild(){
+    const queues=categories.map(c=>(buckets.get(c.name)||[]).slice());
+    items=[];let added=true;
+    while(added){added=false;queues.forEach(q=>{if(q.length){items.push(q.shift());added=true}})}
+    if(index>=items.length)index=0;
+  }
+  function display(){
+    if(!items.length){$('storyHeadline').textContent='Headlines temporarily unavailable';$('storySummary').textContent='News feeds will retry automatically in 15 minutes.';$('storyCount').textContent='No stories';return}
+    const x=items[index];$('storyCategory').textContent=x.category.name;
+    let when='';if(x.date){const d=new Date(x.date);if(!isNaN(d))when=' · '+new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric'}).format(d)}
+    $('storySource').textContent=x.publisher+when;
+    $('storyHeadline').textContent=x.title;$('storyHeadline').href=x.link;
+    $('storySummary').textContent=x.summary||'Select the headline to read the full article from the publisher.';
+    $('storyRead').href=x.link;$('storyCount').textContent=(index+1)+' / '+items.length;
+    at=Date.now();$('storyProgress').style.width='0%';
+  }
+  function move(step){if(!items.length)return;index=(index+step+items.length)%items.length;display()}
+  async function refresh(){
+    await Promise.all(categories.map(async(c,i)=>{await new Promise(r=>setTimeout(r,i*300));const rows=await loadFeed(c);if(rows.length)buckets.set(c.name,rows)}));
+    rebuild();display();
+  }
+  $('storyPrev').addEventListener('click',()=>move(-1));$('storyNext').addEventListener('click',()=>move(1));
+  $('storyPause').addEventListener('click',()=>{paused=!paused;$('storyPause').textContent=paused?'Resume':'Pause';at=Date.now()});
+  const tile=$('newsReader');let hover=false;tile.addEventListener('mouseenter',()=>hover=true);tile.addEventListener('mouseleave',()=>{hover=false;at=Date.now()});
+  setInterval(()=>{if(paused||hover||!items.length)return;const elapsed=Date.now()-at;$('storyProgress').style.width=Math.min(100,elapsed/interval*100)+'%';if(elapsed>=interval)move(1)},300);
+  refresh();setInterval(refresh,15*60*1000);
 })();
 </script></body>
 </html>
