@@ -341,6 +341,14 @@ main.grid>.card.weather-card{background:#101d2c!important}
 .alm-day-change.gain strong{color:#34d399}
 .alm-day-change.loss strong{color:#fb7185}
 .alm-day-change.flat strong{color:#cbd5e1}
+</style><style id="radioGenreLayout">
+/* Use all remaining width for the grouped station picker. */
+.radio-player{gap:10px!important;padding:8px 10px!important}
+.radio-info{flex:1 1 auto!important;min-width:0!important}
+.radio-select{max-width:none!important;width:100%!important;min-width:0!important;font-size:13px!important}
+.radio-vol input{width:80px!important}
+.radio-brand{min-width:56px!important;padding:9px 7px!important}
+.radio-link{white-space:nowrap}
 </style></head>
 <body>
 <div class="wrap">
@@ -731,13 +739,48 @@ updateWatchlist();setInterval(updateWatchlist,60000);
       urls:['https://stream-mixtape-geo.ntslive.net/mixtape6?client=direct']},
     {id:'nts4floor', name:'NTS 4 To The Floor · house & techno', short:'4 To Floor', color:'#1d4ed8', site:'https://www.nts.live/infinite-mixtapes/4-to-the-floor',
       urls:['https://stream-mixtape-geo.ntslive.net/mixtape5?client=direct']}
+    ,{id:'somagroove',name:'SomaFM Groove Salad · downtempo & chilled beats',short:'Groove Salad',color:'#0e7490',site:'https://somafm.com/groovesalad/',urls:['https://ice5.somafm.com/groovesalad-128-mp3','https://ice6.somafm.com/groovesalad-128-mp3']}
+    ,{id:'somadrone',name:'SomaFM Drone Zone · deep ambient focus',short:'Drone Zone',color:'#1e3a8a',site:'https://somafm.com/dronezone/',urls:['https://ice.somafm.com/dronezone']}
+    ,{id:'somadeep',name:'SomaFM Deep Space One · cosmic ambient',short:'Deep Space',color:'#1e40af',site:'https://somafm.com/deepspaceone/',urls:['https://ice.somafm.com/deepspaceone']}
+    ,{id:'somaindie',name:'SomaFM Indie Pop Rocks! · indie discoveries',short:'Indie Pop',color:'#be185d',site:'https://somafm.com/indiepop/',urls:['https://ice.somafm.com/indiepop']}
+    ,{id:'somalush',name:'SomaFM Lush · soft vocals & electronica',short:'Lush',color:'#9333ea',site:'https://somafm.com/lush/',urls:['https://ice.somafm.com/lush']}
+    ,{id:'somasecret',name:'SomaFM Secret Agent · cinematic lounge',short:'Secret Agent',color:'#9f1239',site:'https://somafm.com/secretagent/',urls:['https://ice.somafm.com/secretagent']}
+    ,{id:'somau80s',name:'SomaFM Underground 80s · synthpop & new wave',short:'80s Wave',color:'#7c3aed',site:'https://somafm.com/u80s/',urls:['https://ice.somafm.com/u80s']}
+    ,{id:'somaseventies',name:'SomaFM Left Coast 70s · mellow classic rock',short:'70s Coast',color:'#b45309',site:'https://somafm.com/seventies/',urls:['https://ice.somafm.com/seventies']}
+    ,{id:'somafolk',name:'SomaFM Folk Forward · indie & acoustic folk',short:'Folk Forward',color:'#15803d',site:'https://somafm.com/folkfwd/',urls:['https://ice.somafm.com/folkfwd']}
+    ,{id:'somaspace',name:'SomaFM Space Station · spaced-out electronica',short:'Space Station',color:'#0369a1',site:'https://somafm.com/spacestation/',urls:['https://ice.somafm.com/spacestation']}
+    ,{id:'somagsclassic',name:'SomaFM Groove Salad Classic · mellow grooves',short:'GS Classic',color:'#0f766e',site:'https://somafm.com/gsclassic/',urls:['https://ice5.somafm.com/gsclassic-128-mp3','https://ice6.somafm.com/gsclassic-128-mp3']}
+    ,{id:'somadefcon',name:'SomaFM DEF CON · electronic hacking soundtrack',short:'DEF CON',color:'#475569',site:'https://somafm.com/defcon/',urls:['https://ice.somafm.com/defcon']}
+    ,{id:'rpbeyond',name:'Radio Paradise Beyond · adventurous eclectic',short:'RP Beyond',color:'#0e7490',site:'https://radioparadise.com/',urls:['https://stream.radioparadise.com/beyond-128']}
+    ,{id:'rpserenity',name:'Radio Paradise Serenity · peaceful & restorative',short:'RP Serenity',color:'#0f766e',site:'https://radioparadise.com/',urls:['https://stream.radioparadise.com/serenity']}
+    ,{id:'nts2',name:'NTS 2 · experimental & independent',short:'NTS 2',color:'#334155',site:'https://www.nts.live/',urls:['https://stream-relay-geo.ntslive.net/stream2?client=direct']}
   ];
   STATIONS.sort((a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
   const audio=document.getElementById('fipAudio'), btn=document.getElementById('fipPlay'),
         stat=document.getElementById('fipStatus'), vol=document.getElementById('fipVolume'),
         sel=document.getElementById('radioStation'), brand=document.getElementById('radioBrand'),
         link=document.getElementById('radioLink');
-  STATIONS.forEach(s=>sel.insertAdjacentHTML('beforeend',`<option value="${s.id}">${s.name}</option>`));
+  const GENRES=[
+    ['BBC & Live Radio',['bbcr1','bbcr1dance','bbc1xtra','bbcr2','bbcr3','bbc6music']],
+    ['Chill, Focus & Ambient',['rpmellow','rpserenity','somagroove','somagsclassic','somadrone','somadeep','somaspace','somalush','ntsslowfocus','ntslowkey']],
+    ['Eclectic & Discovery',['rpmain','rpbeyond','fip','kexp','nts1','nts2']],
+    ['Rock, Indie & Alternative',['rprock','fiprock','somaindie','ntsmemorylane']],
+    ['Pop, Classics & Nostalgia',['fippop','somau80s','somaseventies','swisspop']],
+    ['Jazz, Soul & Groove',['fipjazz','swissjazz','fipgroove','somasecret']],
+    ['Electronic, Dance & Energy',['fipelectro','nts4floor','somadefcon']],
+    ['World, Folk & Acoustic',['fipworld','rpglobal','somafolk','ntspoolside']],
+    ['Classical & Calm',['swissclassic']],
+  ];
+  const used=new Set();
+  GENRES.forEach(([genre,ids])=>{
+    const group=document.createElement('optgroup');group.label=genre;
+    ids.map(id=>STATIONS.find(st=>st.id===id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name)).forEach(st=>{
+      used.add(st.id);const option=document.createElement('option');option.value=st.id;option.textContent=st.name;group.appendChild(option);
+    });
+    if(group.children.length)sel.appendChild(group);
+  });
+  const extra=STATIONS.filter(st=>!used.has(st.id));
+  if(extra.length){const group=document.createElement('optgroup');group.label='More stations';extra.forEach(st=>{const o=document.createElement('option');o.value=st.id;o.textContent=st.name;group.appendChild(o)});sel.appendChild(group)}
   let current=STATIONS.find(s=>s.id===localStorage.getItem('radioStation'))||STATIONS.find(s=>s.id==='fip');
   let urlIdx=0, wantPlay=false;
   function applyStation(){
@@ -833,7 +876,7 @@ updateWatchlist();setInterval(updateWatchlist,60000);
   }
   const FIP={fip:[7,'fip'],fipjazz:[65,'fip_jazz'],fipgroove:[66,'fip_groove'],fipelectro:[74,'fip_electro'],fiprock:[64,'fip_rock'],fippop:[78,'fip_pop'],fipworld:[69,'fip_world']};
   const RP={rpmain:0,rpmellow:1,rprock:2,rpglobal:3};
-  const SOMA=[];
+  const SOMA=['somagroove','somadrone','somadeep','somaindie','somalush','somasecret','somau80s','somaseventies','somafolk','somaspace','somagsclassic','somadefcon'];
   async function fipNow(id){
     const [num,slug]=FIP[id];
     try{ // Radio France page API
@@ -849,7 +892,7 @@ updateWatchlist();setInterval(updateWatchlist,60000);
   async function lookup(id){
     if(FIP[id])return fipNow(id);
     if(id in RP){const d=await getJSON('https://api.radioparadise.com/api/now_playing?chan='+RP[id]);return {title:d.title,artist:d.artist}}
-    if(SOMA.includes(id)){const d=await getJSON('https://somafm.com/songs/'+id+'.json');const x=d.songs[0];return {title:x.title,artist:x.artist}}
+    if(SOMA.includes(id)){const somaIds={somagroove:'groovesalad',somadrone:'dronezone',somadeep:'deepspaceone',somaindie:'indiepop',somalush:'lush',somasecret:'secretagent',somau80s:'u80s',somaseventies:'seventies',somafolk:'folkfwd',somaspace:'spacestation',somagsclassic:'gsclassic',somadefcon:'defcon'};const d=await getJSON('https://somafm.com/songs/'+somaIds[id]+'.json');const x=d.songs[0];return {title:x.title,artist:x.artist}}
     const BBC={bbcr1:'bbc_radio_one',bbcr1dance:'bbc_radio_one_dance',bbc1xtra:'bbc_1xtra',bbcr2:'bbc_radio_two',bbcr3:'bbc_radio_three',bbc6music:'bbc_6music'};
     if(BBC[id]){const d=await getJSON('https://rms.api.bbc.co.uk/v2/services/'+BBC[id]+'/segments/latest?limit=1');const x=d.data[0];return {title:x.titles.secondary,artist:x.titles.primary}}
     if(id==='nts1'){const d=await getJSON('https://www.nts.live/api/v2/live');const b=d.results[0].now;return {title:b.broadcast_title,artist:'NTS live show'}}
