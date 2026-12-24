@@ -287,6 +287,60 @@ main.grid>.card.interests-card{--widget-cols:7;--widget-height:395px}
 .news-bottom a{color:#8bdcff;margin-left:auto;white-space:nowrap;text-decoration:none}
 .news-progress{height:3px;background:#20364d;margin-top:8px;border-radius:2px;overflow:hidden}
 .news-progress>div{height:100%;width:0;background:#37b9ed;transition:width .3s linear}
+</style><style id="multiStoryNewsStyles">
+.news-main{padding:8px 1px 5px!important;overflow-y:auto!important;display:flex;flex-direction:column;gap:0}
+.news-story{flex:1 1 0;min-height:0;overflow:hidden;padding:9px 1px 8px;border-bottom:1px solid #29445c;display:flex;flex-direction:column;justify-content:center}
+.news-story:last-child{border-bottom:0}
+.news-story-title{color:#fff;text-decoration:none;font-size:15px;font-weight:800;line-height:1.23;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-story-title:hover{color:#8bdcff}
+.news-story-blurb{color:#c0d0df;font-size:12px;line-height:1.35;margin:5px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-story-meta{font-size:10px;color:#8ea5b9}
+</style><style id="calendarCompactScale">
+/* Google owns the iframe typography. Scale the complete agenda slightly to fit more entries. */
+.calendar-card{overflow:hidden!important}
+.calendar-card #familyCalendarFrame{
+  width:111.111%!important;
+  height:111.111%!important;
+  min-height:0!important;
+  flex:none!important;
+  transform:scale(.90);
+  transform-origin:top left;
+}
+</style><style id="midnightFinanceTheme">
+/* Finance tile: harmonized navy palette; preserve values, layout, and live updates. */
+.finance-card .finance-tile{background:#12263a!important;color:#f1f5f9!important;border:1px solid #28445b!important;border-radius:7px!important}
+.finance-card .finance-row{color:#b9c9d8!important}
+.finance-card .finance-row strong{color:#f1f5f9!important}
+.finance-card .finance-total{border-top:1px solid #35536b!important;color:#38bdf8!important}
+.finance-card .finance-total strong{color:#38bdf8!important}
+.finance-card .finance-property{border-top:1px solid #35536b!important}
+.finance-card .net-worth-row{background:#0d3040!important;border-top:2px solid #34d399!important;border-radius:4px!important;padding:7px 4px!important;color:#e8f5f0!important}
+.finance-card .net-worth-row strong{color:#34d399!important;font-weight:900!important}
+.finance-card .finance-live{color:#94a3b8!important}
+.finance-card .finance-row strong.flash-up{background:#14532d!important;color:#bbf7d0!important}
+.finance-card .finance-row strong.flash-down{background:#7f1d1d!important;color:#fecaca!important}
+</style><style id="dashboardVisualPolish">
+/* Unified surfaces and restrained colour hierarchy. No grid dimensions changed. */
+main.grid>.card{border:1px solid #29445c!important;background:#101d2c!important}
+main.grid>.card.finance-card{background:#12263a!important}
+main.grid>.card.weather-card{background:#101d2c!important}
+/* Softer weather headers while preserving white temperature contrast. */
+.weather-card .current{background:linear-gradient(120deg,#17628b,#24507b)!important;border:1px solid #397093!important}
+.weather-card .day,.weather-card .stat{background:#172d43!important}
+.weather-card .weather-city+.weather-city{border-top-color:#29445c!important}
+/* Shared type colours, without resizing dense financial or market rows. */
+.kicker,.news-category{color:#8bdcff!important}
+.weather-city h3,.news-story-title{color:#f1f5f9}
+.q-status,.finance-live,.news-story-meta,.news-source,.footer{color:#9bacbd!important}
+.news-story{border-bottom-color:#29445c!important}
+.news-story-blurb{color:#b9c9d8!important}
+.news-bottom{border-top-color:#29445c!important}
+</style><style id="almDailyHoldingsChange">
+.alm-day-change{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 4px 5px;margin:0 0 2px;border-bottom:1px solid #29445c;font-size:10px;line-height:1.1;color:#9bacbd;white-space:nowrap}
+.alm-day-change strong{font-size:11px;font-weight:900;color:#cbd5e1;text-align:right;white-space:nowrap}
+.alm-day-change.gain strong{color:#34d399}
+.alm-day-change.loss strong{color:#fb7185}
+.alm-day-change.flat strong{color:#cbd5e1}
 </style></head>
 <body>
 <div class="wrap">
@@ -316,13 +370,11 @@ main.grid>.card.interests-card{--widget-cols:7;--widget-height:395px}
 
 </section><section class="card quotes-card"><div class="watchlist" id="watchlist"></div><div class="q-status" id="quoteStatus">Quotes: connecting…</div></section><section class="card finance-card"><div class="finance-tile">
 <div class="finance-row" id="finAlmontyRow"><span>Almonty</span><strong id="finAlmonty">$2,109,689</strong></div>
+<div class="alm-day-change" id="almDayChange" aria-live="polite"><span>Since prior close</span><strong id="almDayDelta">Loading…</strong></div>
 <div class="finance-row"><span>PEPP</span><strong>$1,002,196</strong></div>
 <div class="finance-row"><span>Wolf RRSP</span><strong>$684,507</strong></div>
 <div class="finance-row"><span>Wolf Mrkt</span><strong>$133,648</strong></div>
-<div class="finance-row"><span>N-Reg. Fun</span><strong>$12,060</strong></div>
-<div class="finance-row"><span>GRRSP</span><strong>$15,617</strong></div>
-<div class="finance-row"><span>RESP</span><strong>$111,393</strong></div>
-<div class="finance-row"><span>ITF</span><strong>$23,158</strong></div>
+<div class="finance-row" title="N-Reg. Fun $12,060 + GRRSP $15,617 + RESP $111,393 + ITF $23,158. RESP and ITF are excluded from Savings and Net Worth."><span>Other</span><strong>$162,228</strong></div>
 <div class="finance-row finance-total"><span>Savings</span><strong id="finSavings">$3,957,717</strong></div>
 <div class="finance-row finance-property"><span>Canmore</span><strong>$319,000</strong></div>
 <div class="finance-row finance-total net-worth-row"><span>Net Worth</span><strong id="finNetWorth">$4,276,717</strong></div>
@@ -347,8 +399,7 @@ main.grid>.card.interests-card{--widget-cols:7;--widget-height:395px}
 </section><section class="card interests-card" aria-label="Featured news stories">
   <div class="news-reader" id="newsReader">
     <div class="news-top"><span class="news-category" id="storyCategory">FEATURED NEWS</span><span class="news-source" id="storySource">Loading headlines…</span></div>
-    <div class="news-main"><a id="storyHeadline" class="news-headline" href="#" target="_blank" rel="noopener noreferrer">Loading the latest stories…</a>
-    <p id="storySummary" class="news-summary">Stories rotate automatically through markets, mining, world, Canada, Saskatchewan, technology, sports, outdoors, business, science, travel and entertainment.</p></div>
+    <div class="news-main" id="newsStories" aria-live="polite">Loading the latest stories…</div>
     <div class="news-bottom"><button type="button" id="storyPrev" aria-label="Previous story">&#10094;</button><span id="storyCount">Connecting…</span><button type="button" id="storyNext" aria-label="Next story">&#10095;</button><button type="button" id="storyPause" aria-label="Pause news rotation">Pause</button><a id="storyRead" href="#" target="_blank" rel="noopener noreferrer">Read article ↗</a></div>
     <div class="news-progress"><div id="storyProgress"></div></div>
   </div>
@@ -491,6 +542,16 @@ async function updateFinance(){
     ]);
     if(!q||!q.c)throw new Error('No ALM price');
     const alm=FIN.shares*q.c*fx, delta=alm-FIN.baseAlmonty;
+    const dayDelta=Number(q.pc)>0?FIN.shares*(q.c-q.pc)*fx:null;
+    const dayEl=document.getElementById('almDayChange'),dayText=document.getElementById('almDayDelta');
+    if(dayDelta!==null){
+      const pct=(q.c-q.pc)/q.pc*100;
+      dayEl.classList.toggle('gain',dayDelta>0);
+      dayEl.classList.toggle('loss',dayDelta<0);
+      dayEl.classList.toggle('flat',dayDelta===0);
+      dayText.textContent=(dayDelta>0?'+':dayDelta<0?'-':'')+fmtCAD(Math.abs(dayDelta))+' CAD ('+(pct>0?'+':'')+pct.toFixed(2)+'%)';
+      dayEl.title='Change in '+FIN.shares.toLocaleString('en-CA')+' ALM shares versus previous Nasdaq close, converted at current USD/CAD rate';
+    }else{dayText.textContent='Prior close unavailable'}
     setFin('finAlmonty',alm);
     setFin('finSavings',FIN.baseSavings+delta);
     setFin('finNetWorth',FIN.baseNetWorth+delta);
@@ -880,19 +941,27 @@ updateWatchlist();setInterval(updateWatchlist,60000);
     return [];
   }
   function rebuild(){
-    const queues=categories.map(c=>(buckets.get(c.name)||[]).slice());
-    items=[];let added=true;
-    while(added){added=false;queues.forEach(q=>{if(q.length){items.push(q.shift());added=true}})}
+    items=categories.filter(c=>(buckets.get(c.name)||[]).length>0);
     if(index>=items.length)index=0;
   }
   function display(){
-    if(!items.length){$('storyHeadline').textContent='Headlines temporarily unavailable';$('storySummary').textContent='News feeds will retry automatically in 15 minutes.';$('storyCount').textContent='No stories';return}
-    const x=items[index];$('storyCategory').textContent=x.category.name;
-    let when='';if(x.date){const d=new Date(x.date);if(!isNaN(d))when=' · '+new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric'}).format(d)}
-    $('storySource').textContent=x.publisher+when;
-    $('storyHeadline').textContent=x.title;$('storyHeadline').href=x.link;
-    $('storySummary').textContent=x.summary||'Select the headline to read the full article from the publisher.';
-    $('storyRead').href=x.link;$('storyCount').textContent=(index+1)+' / '+items.length;
+    const main=$('newsStories');main.replaceChildren();
+    if(!items.length){main.textContent='Headlines temporarily unavailable. News feeds will retry automatically in 15 minutes.';$('storyCount').textContent='No categories';return}
+    const category=items[index],stories=(buckets.get(category.name)||[]).slice(0,3);
+    $('storyCategory').textContent=category.name;
+    $('storySource').textContent=stories.length+' latest stories';
+    stories.forEach((x,i)=>{
+      const article=document.createElement('article');article.className='news-story';
+      const title=document.createElement('a');title.className='news-story-title';title.textContent=x.title;title.href=x.link;title.target='_blank';title.rel='noopener noreferrer';
+      const description=document.createElement('p');description.className='news-story-blurb';description.textContent=x.summary||'Read the full story from the publisher.';
+      const meta=document.createElement('div');meta.className='news-story-meta';
+      let when='';if(x.date){const d=new Date(x.date);if(!isNaN(d))when=' · '+new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric'}).format(d)}
+      meta.textContent=x.publisher+when;
+      article.append(title,description,meta);main.appendChild(article);
+    });
+    $('storyRead').href=stories[0].link;
+    $('storyRead').textContent='Top story ↗';
+    $('storyCount').textContent=(index+1)+' / '+items.length+' categories';
     at=Date.now();$('storyProgress').style.width='0%';
   }
   function move(step){if(!items.length)return;index=(index+step+items.length)%items.length;display()}
